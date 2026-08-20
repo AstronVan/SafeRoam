@@ -1,0 +1,60 @@
+# =============================================================================
+# SafeRoam - Git Ignore Configuration
+# =============================================================================
+
+# 1. Sensitive Credentials & Environment Files
+.env
+.env.*
+!.env.example
+*.env
+saferoom/.env
+saferoom/.env.*
+js/env.js
+!js/env.example.js
+
+# 2. Python & Server Caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# 3. Node & Web Build Artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vite/
+.next/
+out/
+
+# 4. Local Development Logs & Scratch Files
+*.log
+view_step_*.txt
+step_*.txt
+*.tmp
+*.bak
+*.swp
+*~
+index.html.full_restored
+index.html.original
+
+# 5. OS & IDE System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

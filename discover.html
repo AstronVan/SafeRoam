@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRoam — Discover Verified Local Hidden Gems</title>
+  <meta name="description" content="Discover verified safe spots, authentic street food, artisan workshops, and short-form video guides with SafeRoam." />
+  
+  <!-- Google Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/auth-modal.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body class="discover-page" data-theme="light">
+
+  <!-- =========================================================================
+       1. DISCOVER NAVIGATION HEADER
+       ========================================================================= -->
+  <header class="discover-header">
+    <div class="discover-nav-container">
+      <!-- Left: Globe Graphic Icon & Brand -->
+      <a href="index.html" class="discover-brand" id="discover-brand-logo" title="SafeRoam Home">
+        <div class="discover-globe-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E8624F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </div>
+        <span class="discover-brand-name">SafeRoam</span>
+      </a>
+
+      <!-- Center: Main Navigation Menu -->
+      <nav class="discover-menu" aria-label="Main Navigation">
+        <a href="index.html" class="discover-menu-link" id="nav-home">HOME</a>
+        <a href="discover.html" class="discover-menu-link active" id="nav-discover" aria-current="page">DISCOVER</a>
+        <a href="explore.html" class="discover-menu-link" id="nav-explore">EXPLORE</a>
+        <a href="about.html" class="discover-menu-link" id="nav-about">ABOUT</a>
+        <a href="hotlines.html" class="discover-menu-link" id="nav-hotlines">HOTLINES</a>
+      </nav>
+
+      <!-- Right: Action Button & Interactive "S" Avatar -->
+      <div class="discover-header-actions">
+        <button type="button" class="btn-coral-pill btn-auth-pill" id="btn-login-signup">LOGIN / SIGN UP</button>
+        <button type="button" class="discover-avatar avatar-badge" id="userAvatarBtn" title="Open User Profile" aria-label="Open User Profile" aria-haspopup="dialog">
+          S
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       2. MAIN DISCOVER SECTION WITH 5-COLUMN PASTEL GRID
+       ========================================================================= -->
+  <main class="discover-main">
+    <!-- Header Title & Filter Chips Row -->
+    <div class="discover-header-block">
+      <div class="discover-title-wrap">
+        <h1 class="discover-title">DISCOVER</h1>
+        <p class="discover-subtitle">Short-form vertical video logs, verified hygiene corridors, and zero-scam local spots</p>
+      </div>
+      
+      <!-- Category Filter Chips -->
+      <div class="discover-filter-row" role="tablist" aria-label="Category Filters">
+        <button type="button" class="discover-chip active" data-category="all" role="tab" aria-selected="true" id="chip-all">
+          All Spots
+        </button>
+        <button type="button" class="discover-chip" data-category="food" role="tab" aria-selected="false" id="chip-food">
+          Food
+        </button>
+        <button type="button" class="discover-chip" data-category="activities" role="tab" aria-selected="false" id="chip-activities">
+          Activities
+        </button>
+        <button type="button" class="discover-chip" data-category="places" role="tab" aria-selected="false" id="chip-places">
+          Places
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-Column Staggered Masonry Grid Layout -->
+    <div class="discover-masonry-grid" id="discoverMasonryGrid">
+      
+      <!-- ================= COLUMN 1 ================= -->
+      <div class="masonry-col" data-col="1">
+        <!-- Col 1 Top: Tall Lavender Card (#EAE0F5) -->
+        <article class="discover-card card-lavender card-tall" data-card-id="paranthe-gali" data-category="food" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Food</span>
+            <span class="card-safety-badge">🛡️ 98% Safe</span>
+          </div>
+
+          <!-- Vertical Short Video Embed with Action Overlays -->
+          <div class="card-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-chef-cooking-vegetables-in-a-pan-43093-large.mp4" type="video/mp4" />
+            </video>
+            
+            <div class="card-video-play-indicator" title="Click to view full screen">
+              <span class="play-icon">▶</span>
+              <span class="play-text">WATCH 0:18</span>
+            </div>
+
+            <div class="card-video-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like" aria-label="Like video" title="Like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">248</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment" aria-label="View comments" title="Comments">
+                <span class="action-icon">💬</span>
+                <span class="action-count">36</span>
+              </button>
+              <button type="button" class="btn-video-action btn-sound" data-action="sound" aria-label="Toggle sound" title="Mute/Unmute">
+                <span class="action-icon sound-icon">🔇</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Heritage Paranthe Wali Gali</h2>
+            <p class="card-description">
+              Verified legacy ghee paranthas in Old Delhi. Cooked fresh in pure brass kadhais with heritage pumpkin mash and mint chutney since 1872.
+            </p>
+            <div class="card-visual-pill">
+              <span class="pill-icon">🫓</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">Verified Kitchen Hygiene</span>
+                <span class="pill-sub">Zero Tourist Markup Guarantee</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Chandni Chowk, Delhi</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer" title="Open Fullscreen Story">→</button>
+          </div>
+        </article>
+
+        <!-- Col 1 Bottom: Tall Peach Card (#FCE0DB) with Instagram Reel Embed -->
+        <article class="discover-card card-peach card-tall" data-card-id="reel-miss-bhatiaaa" data-category="places" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Places</span>
+            <span class="card-safety-badge">🛡️ 98% Safe</span>
+          </div>
+
+          <!-- Specific Instagram Reel Embed Container -->
+          <div class="instagram-embed-wrap">
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DOXqxknk4cY/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:18px; box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15); margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%; width:-webkit-calc(100% - 2px); width:calc(100% - 2px);">
+              <div style="padding:16px;">
+                <a href="https://www.instagram.com/reel/DOXqxknk4cY/" style="background:#FFFFFF; line-height:0; padding:0 0; text-align:center; text-decoration:none; width:100%;" target="_blank" rel="noopener noreferrer">
+                  <div style="display: flex; flex-direction: row; align-items: center;">
+                    <div style="background-color: #F4F4F4; border-radius: 50%; flex-grow: 0; height: 40px; margin-right: 14px; width: 40px;"></div>
+                    <div style="display: flex; flex-direction: column; flex-grow: 1; justify-content: center;">
+                      <div style="background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; margin-bottom: 6px; width: 100px;"></div>
+                      <div style="background-color: #F4F4F4; border-radius: 4px; flex-grow: 0; height: 14px; width: 60px;"></div>
+                    </div>
+                  </div>
+                  <div style="padding: 19% 0;"></div>
+                  <div style="display:block; height:50px; margin:0 auto 12px; width:50px;">
+                    <svg width="50px" height="50px" viewBox="0 0 60 60" version="1.1" xmlns="https://www.w3.org/2000/svg"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g transform="translate(-511.000000, -20.000000)" fill="#000000"><g><path d="M556.869,30.41 C554.814,30.41 553.148,32.076 553.148,34.131 C553.148,36.186 554.814,37.852 556.869,37.852 C558.924,37.852 560.59,36.186 560.59,34.131 C560.59,32.076 558.924,30.41 556.869,30.41 M541,60.657 C535.114,60.657 530.342,55.885 530.342,50 C530.342,44.114 535.114,39.343 541,39.343 C546.886,39.343 551.658,44.114 551.658,50 C551.658,55.885 546.886,60.657 541,60.657 M541,33.886 C532.1,33.886 524.886,41.1 524.886,50 C524.886,58.899 532.1,66.113 541,66.113 C549.9,66.113 557.115,58.899 557.115,50 C557.115,41.1 549.9,33.886 541,33.886"></path></g></g></g></svg>
+                  </div>
+                  <div style="padding-top: 8px;">
+                    <div style="color:#3897f0; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:550; line-height:18px;">View this reel on Instagram</div>
+                  </div>
+                  <div style="padding: 12.5% 0;"></div>
+                </a>
+                <p style="color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; line-height:17px; margin-bottom:0; margin-top:8px; overflow:hidden; padding:8px 0 7px; text-align:center; text-overflow:ellipsis; white-space:nowrap;">
+                  <a href="https://www.instagram.com/reel/DOXqxknk4cY/" style="color:#c9c8cd; font-family:Arial,sans-serif; font-size:14px; font-style:normal; font-weight:normal; line-height:17px;" target="_blank" rel="noopener noreferrer">A reel by Vaani Bhatia (@miss.bhatiaaa)</a>
+                </p>
+              </div>
+            </blockquote>
+            <script async src="//www.instagram.com/embed.js"></script>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Explore with Vaani Bhatia (@miss.bhatiaaa)</h2>
+            <p class="card-description">
+              Verified local architectural reels &amp; sunset vistas across Old Delhi heritage havelis. Live community safety tips.
+            </p>
+            <div class="card-visual-pill">
+              <span class="pill-icon">✨</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">Featured Reel by @miss.bhatiaaa</span>
+                <span class="pill-sub">Verified SafeRoam Creator Spotlight</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Old Delhi Heritage Trail</span>
+            <a href="https://www.instagram.com/reel/DOXqxknk4cY/" target="_blank" rel="noopener noreferrer" class="card-action-dot" aria-label="Open Instagram Reel" title="Watch on Instagram">↗</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- ================= COLUMN 2 ================= -->
+      <div class="masonry-col" data-col="2">
+        <!-- Col 2 Top: Short Cyan Card (#D5F2EC) -->
+        <article class="discover-card card-cyan card-short" data-card-id="lodhi-yoga" data-category="activities" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Activities</span>
+            <span class="card-safety-badge">🛡️ 99% Safe</span>
+          </div>
+
+          <div class="card-video-wrap compact-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-in-a-garden-42686-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-actions compact-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">189</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">14</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Morning Lodhi Garden Yoga</h2>
+            <p class="card-description">
+              Community sunrise hatha yoga amidst 15th-century Sayyid &amp; Lodi architectural domes.
+            </p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Lodhi Estate</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+
+        <!-- Col 2 Middle: Medium Lavender Card (#EAE0F5) -->
+        <article class="discover-card card-lavender card-medium" data-card-id="chache-di-hatti" data-category="food" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Food</span>
+            <span class="card-safety-badge">🛡️ 97% Safe</span>
+          </div>
+
+          <div class="card-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-frying-pastry-balls-in-a-pot-42998-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-play-indicator">
+              <span class="play-icon">▶</span>
+              <span class="play-text">WATCH 0:15</span>
+            </div>
+            <div class="card-video-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">334</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">42</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Chache Di Hatti Chole Bhature</h2>
+            <p class="card-description">
+              Universally celebrated crispy stuffed bhature served with signature raw onion pickled chilies.
+            </p>
+            <div class="card-visual-pill">
+              <span class="pill-icon">🍲</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">North Campus Landmark</span>
+                <span class="pill-sub">Open 9:30 AM – 3:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Kamla Nagar, Delhi</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+
+        <!-- Col 2 Bottom: Short Cyan Card (#D5F2EC) -->
+        <article class="discover-card card-cyan card-short" data-card-id="agrasen-baoli" data-category="places" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Places</span>
+            <span class="card-safety-badge">🛡️ 95% Safe</span>
+          </div>
+
+          <div class="card-video-wrap compact-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1608958435020-e8a7109ba809?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-stone-ancient-steps-and-ruins-43189-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-actions compact-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">276</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">29</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Agrasen Ki Baoli Stepwell</h2>
+            <p class="card-description">
+              108-step historic stone water reservoir built in the 14th century tucked behind modern skyscrapers.
+            </p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Connaught Place</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ================= COLUMN 3 ================= -->
+      <div class="masonry-col" data-col="3">
+        <!-- Col 3 Top: Very Tall Pale Mint Card (#EBF2D5) -->
+        <article class="discover-card card-mint card-very-tall" data-card-id="khari-baoli" data-category="food" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Food</span>
+            <span class="card-safety-badge">🛡️ 99% Safe</span>
+          </div>
+
+          <div class="card-video-wrap tall-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-tea-into-a-glass-42867-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-play-indicator">
+              <span class="play-icon">▶</span>
+              <span class="play-text">WATCH 0:28</span>
+            </div>
+            <div class="card-video-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">650</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">92</span>
+              </button>
+              <button type="button" class="btn-video-action btn-sound" data-action="sound">
+                <span class="action-icon sound-icon">🔇</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Khari Baoli Secret Spice Trail &amp; Chai</h2>
+            <p class="card-description">
+              Asia's largest spice market expedition. Explore hidden rooftop vantage points, taste hand-ground Kashmiri saffron kahwa, and meet 4th-generation spice blenders.
+            </p>
+            <div class="card-visual-pill">
+              <span class="pill-icon">☕</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">SafeRoam Certified Guide</span>
+                <span class="pill-sub">Air-Quality Filter Masks Provided</span>
+              </div>
+            </div>
+            <div class="card-visual-pill">
+              <span class="pill-icon">🌿</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">Organic Saffron &amp; Cardamom</span>
+                <span class="pill-sub">Direct Fair-Trade Pricing</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Khari Baoli, Old Delhi</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+
+        <!-- Col 3 Bottom: Short Cyan Card (#D5F2EC) -->
+        <article class="discover-card card-cyan card-short" data-card-id="sunder-nursery" data-category="activities" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Activities</span>
+            <span class="card-safety-badge">🛡️ 97% Safe</span>
+          </div>
+
+          <div class="card-video-wrap compact-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1588714477688-cf28a50e94f7?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-fresh-green-garden-and-trees-42687-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-actions compact-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">215</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">19</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Sunder Nursery Bird Walk</h2>
+            <p class="card-description">
+              Guided weekend biodiversity walks across 90-acre UNESCO recognized ecological park.
+            </p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Nizamuddin Heritage Zone</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ================= COLUMN 4 ================= -->
+      <div class="masonry-col" data-col="4">
+        <!-- Col 4 Top: Short Cyan Card (#D5F2EC) -->
+        <article class="discover-card card-cyan card-short" data-card-id="crafts-museum" data-category="places" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Places</span>
+            <span class="card-safety-badge">🛡️ 98% Safe</span>
+          </div>
+
+          <div class="card-video-wrap compact-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-hands-of-a-potter-shaping-clay-on-a-pottery-wheel-42861-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-actions compact-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">198</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">23</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">National Crafts Museum</h2>
+            <p class="card-description">
+              Open-air rural craft courtyards with master terracotta potters and tribal textile weavers.
+            </p>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Pragati Maidan</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+
+        <!-- Col 4 Bottom: Very Tall Lavender Card (#EAE0F5) -->
+        <article class="discover-card card-lavender card-very-tall" data-card-id="shahpur-jat" data-category="activities" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Activities</span>
+            <span class="card-safety-badge">🛡️ 99% Safe</span>
+          </div>
+
+          <div class="card-video-wrap tall-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-artisan-sculpting-clay-pot-42862-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-play-indicator">
+              <span class="play-icon">▶</span>
+              <span class="play-text">WATCH 0:22</span>
+            </div>
+            <div class="card-video-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">580</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">74</span>
+              </button>
+              <button type="button" class="btn-video-action btn-sound" data-action="sound">
+                <span class="action-icon sound-icon">🔇</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Shahpur Jat Artisan Pottery &amp; Studio Walk</h2>
+            <p class="card-description">
+              Immerse yourself in Delhi's indie artisan urban village. Learn hand-thrown clay ceramics with studio potters, visit bespoke embroidery ateliers, and relax at verified female-friendly rooftop tea bars.
+            </p>
+            <div class="card-visual-pill">
+              <span class="pill-icon">🏺</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">Hands-On 2-Hour Workshop</span>
+                <span class="pill-sub">All Materials &amp; Firing Included</span>
+              </div>
+            </div>
+            <div class="card-visual-pill">
+              <span class="pill-icon">🎨</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">Independent Designer Studios</span>
+                <span class="pill-sub">Zero Pushy Tout Corridors</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Shahpur Jat Creative Village</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ================= COLUMN 5 ================= -->
+      <div class="masonry-col" data-col="5">
+        <!-- Col 5 Top: Tall Peach Card (#FCE0DB) with YouTube Short Embed -->
+        <article class="discover-card card-peach card-tall" data-card-id="lodhi-art-district" data-category="places" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Places</span>
+            <span class="card-safety-badge">🛡️ 97% Safe</span>
+          </div>
+
+          <!-- YouTube Short Embed Container -->
+          <div class="youtube-embed-wrap">
+            <iframe width="315" height="560" src="https://www.youtube.com/embed/N6VWciS0e3Q?si=dluaZ5vsSMLofi0b" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Lodhi Art District Murals</h2>
+            <p class="card-description">
+              India's first open-air public art district with over 50 colossal murals painted by global and Indian street artists.
+            </p>
+            <div class="card-visual-pill">
+              <span class="pill-icon">🎬</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">Featured YouTube Short Guide</span>
+                <span class="pill-sub">Verified SafeRoam Video Spotlight</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Lodhi Colony, South Delhi</span>
+            <a href="https://www.youtube.com/embed/N6VWciS0e3Q?si=dluaZ5vsSMLofi0b" target="_blank" rel="noopener noreferrer" class="card-action-dot" aria-label="Open YouTube Short" title="Watch on YouTube">↗</a>
+          </div>
+        </article>
+
+        <!-- Col 5 Bottom: Tall Pale Mint Card (#EBF2D5) -->
+        <article class="discover-card card-mint card-tall" data-card-id="kuremal-kulfi" data-category="food" tabindex="0">
+          <div class="card-top-row">
+            <span class="card-category-tag">Food</span>
+            <span class="card-safety-badge">🛡️ 98% Safe</span>
+          </div>
+
+          <div class="card-video-wrap">
+            <video class="card-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?auto=format&fit=crop&w=500&q=80">
+              <source src="https://assets.mixkit.co/videos/preview/mixkit-cutting-and-preparing-fresh-fruits-42999-large.mp4" type="video/mp4" />
+            </video>
+            <div class="card-video-play-indicator">
+              <span class="play-icon">▶</span>
+              <span class="play-text">WATCH 0:21</span>
+            </div>
+            <div class="card-video-actions">
+              <button type="button" class="btn-video-action btn-like" data-action="like">
+                <span class="action-icon">❤️</span>
+                <span class="action-count">512</span>
+              </button>
+              <button type="button" class="btn-video-action btn-comment" data-action="comment">
+                <span class="action-icon">💬</span>
+                <span class="action-count">67</span>
+              </button>
+              <button type="button" class="btn-video-action btn-sound" data-action="sound">
+                <span class="action-icon sound-icon">🔇</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card-info-content">
+            <h2 class="card-title">Kuremal Mohan Lal Kulfi</h2>
+            <p class="card-description">
+              Celebrated fruit-stuffed natural kulfi frozen inside real scooped pomegranates, mangoes, and oranges since 1906.
+            </p>
+            <div class="card-visual-pill">
+              <span class="pill-icon">🥭</span>
+              <div class="pill-text-wrap">
+                <span class="pill-title">100% Real Fruit &amp; Pure Milk</span>
+                <span class="pill-sub">Verified Clean Prep Area</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <span class="card-location">📍 Kucha Pati Ram, Sitaram Bazar</span>
+            <button type="button" class="card-action-dot" aria-label="Open Fullscreen Viewer">→</button>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- =========================================================================
+       3. GALLERY VIDEO UPLOAD MODAL
+       ========================================================================= -->
+  <div id="uploadModal" class="upload-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="uploadModalTitle">
+    <div class="upload-modal-card" id="uploadModalCard">
+      <div class="upload-modal-header">
+        <div class="upload-header-left">
+          <div class="upload-header-icon" aria-hidden="true">📹</div>
+          <div>
+            <h2 class="upload-modal-title" id="uploadModalTitle">Upload Video to SafeRoam</h2>
+            <p class="upload-modal-subtitle">Pick short videos from your device gallery to share verified local spots and safety tips</p>
+          </div>
+        </div>
+        <button type="button" class="upload-modal-close-btn" id="btnCloseUploadModal" aria-label="Close Upload Modal">&times;</button>
+      </div>
+
+      <form id="videoUploadForm" class="upload-form-body">
+        <div class="upload-field-group">
+          <label class="upload-field-label">
+            Video Media File <span class="required-star">*</span>
+          </label>
+          
+          <div class="video-dropzone" id="videoDropzone">
+            <input type="file" id="videoFileInput" name="videoFile" accept="video/*" class="sr-only-input" required />
+            <div class="dropzone-prompt" id="dropzonePrompt">
+              <div class="dropzone-icon-circle">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8624F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <p class="dropzone-title">Click or Tap to Select Video from Gallery</p>
+              <p class="dropzone-sub">Supports MP4, WebM, MOV vertical clips (Max 100MB)</p>
+              <button type="button" class="btn-choose-video" id="btnChooseVideo">Browse Device Gallery</button>
+            </div>
+
+            <div class="dropzone-preview-container" id="dropzonePreviewContainer" style="display: none;">
+              <video id="videoLocalPreview" class="video-local-preview-player" autoplay loop muted playsinline></video>
+              <div class="preview-overlay-bar">
+                <span class="preview-file-name" id="previewFileName">video_clip.mp4</span>
+                <button type="button" class="btn-change-video" id="btnChangeVideo">Change Video</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-form-row">
+          <div class="upload-field-group flex-1">
+            <label for="videoTitleInput" class="upload-field-label">
+              Video Title <span class="required-star">*</span>
+            </label>
+            <input type="text" id="videoTitleInput" class="upload-text-input" placeholder="e.g. Secret Rooftop Sunset & Kathak at Haveli" required />
+          </div>
+          <div class="upload-field-group flex-1">
+            <label for="videoCategorySelect" class="upload-field-label">
+              Category Tag <span class="required-star">*</span>
+            </label>
+            <select id="videoCategorySelect" class="upload-select-input" required>
+              <option value="Food">🍲 Food &amp; Street Bites</option>
+              <option value="Activities" selected>🏺 Activities &amp; Workshops</option>
+              <option value="Places">🏰 Places &amp; Monuments</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload-form-row">
+          <div class="upload-field-group flex-1">
+            <label for="videoLocationInput" class="upload-field-label">
+              Location / Zone Tag <span class="required-star">*</span>
+            </label>
+            <input type="text" id="videoLocationInput" class="upload-text-input" placeholder="e.g. Chandni Chowk, Old Delhi" required />
+          </div>
+          <div class="upload-field-group flex-1">
+            <label for="videoSafetyScore" class="upload-field-label">
+              Safety Rating <span class="required-star">*</span>
+            </label>
+            <select id="videoSafetyScore" class="upload-select-input" required>
+              <option value="99% Safe">🛡️ 99% Safe (Highly Recommended)</option>
+              <option value="98% Safe" selected>🛡️ 98% Safe (Verified Safe Corridor)</option>
+              <option value="96% Safe">🛡️ 96% Safe (Standard Precautions)</option>
+              <option value="94% Safe">🛡️ 94% Safe (Daylight Recommended)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload-field-group">
+          <label for="videoCaptionInput" class="upload-field-label">
+            Video Caption &amp; Context <span class="required-star">*</span>
+          </label>
+          <textarea id="videoCaptionInput" class="upload-textarea" rows="2" placeholder="Provide authentic tips: pricing, best hours to visit, atmosphere, or directions..." required></textarea>
+        </div>
+
+        <div class="upload-field-group">
+          <label for="videoScamAlertInput" class="upload-field-label">
+            Scam Alert &amp; Local Advisory Details (Optional)
+          </label>
+          <input type="text" id="videoScamAlertInput" class="upload-text-input" placeholder="e.g. Avoid unmetered rickshaws at metro gate 3; fixed fare is ₹40" />
+        </div>
+
+        <div class="upload-modal-actions">
+          <button type="button" class="btn-cancel-upload" id="btnCancelUpload">Cancel</button>
+          <button type="submit" class="btn-coral-pill btn-submit-upload" id="btnSubmitUpload">
+            <span>Publish to Discover</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       4. FULLSCREEN VERTICAL SHORT-FORM VIDEO VIEWER MODAL
+       ========================================================================= -->
+  <div id="videoViewerModal" class="video-viewer-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="viewerVideoTitle">
+    <button type="button" class="btn-viewer-close" id="btnCloseVideoViewer" aria-label="Close Viewer">&times;</button>
+    
+    <div class="viewer-layout-container">
+      <div class="viewer-phone-frame">
+        <div class="viewer-media-wrap">
+          <video id="viewerVideoPlayer" class="viewer-video-player" loop playsinline autoplay></video>
+          
+          <div class="viewer-top-bar">
+            <span class="viewer-badge-category" id="viewerCategoryBadge">Food</span>
+            <span class="viewer-badge-safety" id="viewerSafetyBadge">🛡️ 98% Safe</span>
+            <button type="button" class="btn-viewer-sound" id="btnViewerSoundToggle" aria-label="Toggle Mute">🔊</button>
+          </div>
+
+          <div class="viewer-bottom-info">
+            <div class="viewer-creator-row">
+              <div class="viewer-avatar-small">S</div>
+              <span class="viewer-creator-handle" id="viewerCreatorHandle">@delhiexplorer</span>
+              <span class="viewer-follow-pill">✓ Verified Sentinel</span>
+            </div>
+            <h3 class="viewer-video-title" id="viewerVideoTitle">Heritage Paranthe Wali Gali</h3>
+            <p class="viewer-video-caption" id="viewerVideoCaption">Verified legacy ghee paranthas in Old Delhi cooked fresh in brass kadhais.</p>
+            <div class="viewer-location-pill" id="viewerLocationPill">📍 Chandni Chowk, Delhi</div>
+            <div class="viewer-scam-pill" id="viewerScamPill" style="display: none;">⚠️ Advisory: Fair auto fare ₹40</div>
+          </div>
+        </div>
+
+        <div class="viewer-side-actions">
+          <button type="button" class="viewer-action-btn" id="btnViewerLike" title="Like">
+            <span class="viewer-icon" id="viewerLikeIcon">❤️</span>
+            <span class="viewer-action-count" id="viewerLikeCount">248</span>
+          </button>
+          <button type="button" class="viewer-action-btn" id="btnViewerComment" title="Comments">
+            <span class="viewer-icon">💬</span>
+            <span class="viewer-action-count" id="viewerCommentCount">36</span>
+          </button>
+          <button type="button" class="viewer-action-btn" id="btnViewerShare" title="Share Video">
+            <span class="viewer-icon">↗️</span>
+            <span class="viewer-action-count">Share</span>
+          </button>
+          <div class="viewer-nav-arrows">
+            <button type="button" class="btn-nav-video prev" id="btnViewerPrev" title="Previous Video">▲</button>
+            <button type="button" class="btn-nav-video next" id="btnViewerNext" title="Next Video">▼</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. INTERACTIVE COMMENT DRAWER MODAL
+       ========================================================================= -->
+  <div id="commentDrawer" class="comment-drawer-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="commentDrawerTitle">
+    <div class="comment-drawer-sheet" id="commentDrawerSheet">
+      <div class="comment-drawer-header">
+        <div class="comment-header-left">
+          <h3 class="comment-drawer-title" id="commentDrawerTitle">Comments (<span id="commentDrawerCount">3</span>)</h3>
+          <span class="comment-drawer-sub" id="commentSpotTitle">Heritage Paranthe Wali Gali</span>
+        </div>
+        <button type="button" class="comment-drawer-close" id="btnCloseCommentDrawer" aria-label="Close Comments">&times;</button>
+      </div>
+
+      <div class="comment-list-container" id="commentListContainer">
+        <div class="comment-item">
+          <div class="comment-avatar">M</div>
+          <div class="comment-body">
+            <div class="comment-meta">
+              <span class="comment-author">Maya Patel</span>
+              <span class="comment-badge">Explorer</span>
+              <span class="comment-time">2 hours ago</span>
+            </div>
+            <p class="comment-text">Visited this exact alley yesterday! The pumpkin mash is incredible and the owner gave us exact local menu rates.</p>
+          </div>
+          <button type="button" class="btn-comment-like" aria-label="Like comment">🤍 12</button>
+        </div>
+
+        <div class="comment-item">
+          <div class="comment-avatar" style="background: #E8624F; color: #fff;">A</div>
+          <div class="comment-body">
+            <div class="comment-meta">
+              <span class="comment-author">Alex Chen</span>
+              <span class="comment-badge">Verified Sentinel</span>
+              <span class="comment-time">5 hours ago</span>
+            </div>
+            <p class="comment-text">No pushy touts anywhere near the brass cauldron area. Super clean and 100% authentic experience.</p>
+          </div>
+          <button type="button" class="btn-comment-like" aria-label="Like comment">🤍 19</button>
+        </div>
+      </div>
+
+      <form class="comment-form-box" id="commentForm">
+        <div class="comment-form-avatar">S</div>
+        <input type="text" class="comment-text-input" id="commentTextInput" placeholder="Add a verified tip or question..." required autocomplete="off" />
+        <button type="submit" class="btn-post-comment" id="btnPostComment">Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       6. TOAST NOTIFICATION & FOOTER
+       ========================================================================= -->
+  <div id="safeRoamToast" class="saferoam-toast" role="status" aria-live="polite">
+    <span class="toast-icon">✨</span>
+    <span class="toast-message" id="toastMessage">Video successfully added to Discover feed!</span>
+  </div>
+
+  <footer class="site-footer" data-theme="dark">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        &copy; 2026 SafeRoam Technologies Inc. Intelligent spatial threat detection and verified travel security.
+      </div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="discover.html" class="footer-link">Discover</a>
+        <a href="explore.html" class="footer-link">Explore Cities</a>
+        <a href="hotlines.html" class="footer-link">Hotlines</a>
+        <a href="about.html" class="footer-link">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/chatbot-widget.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

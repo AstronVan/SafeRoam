@@ -1,0 +1,1308 @@
+/* ==========================================================================
+   SafeRoam Chatbot Widget Stylesheet ("Roamie" Mascot Assistant)
+   Scoped styling for Floating Action Button, Mascot SVG Animations,
+   Right-Side Chat Panel, Rule-Based Cards, and Decision Tree Controls.
+   ========================================================================== */
+
+/* --- CSS Variables / Scoped Palette & Tokens --- */
+:root {
+  --roamie-primary: #E76F51;
+  --roamie-primary-hover: #D65A3C;
+  --roamie-teal: #2A9D8F;
+  --roamie-teal-dark: #21867a;
+  --roamie-amber: #E9C46A;
+  --roamie-ink-dark: #1B1B1E;
+  --roamie-ink-slate: #5E6472;
+  --roamie-bg-warm: #FDFBF7;
+  --roamie-bg-surface: #FFFFFF;
+  --roamie-bg-bubble-bot: #F4EFEA;
+  --roamie-bg-bubble-user: #E76F51;
+  --roamie-border-subtle: rgba(27, 27, 30, 0.09);
+  --roamie-border-medium: rgba(27, 27, 30, 0.16);
+  --roamie-shadow-fab: 0 10px 28px rgba(231, 111, 81, 0.38), 0 4px 12px rgba(27, 27, 30, 0.12);
+  --roamie-shadow-panel: 0 20px 50px rgba(15, 23, 42, 0.22), 0 6px 18px rgba(15, 23, 42, 0.12);
+  --roamie-radius-sm: 8px;
+  --roamie-radius-md: 14px;
+  --roamie-radius-lg: 20px;
+  --roamie-radius-full: 9999px;
+  --roamie-font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --roamie-font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --roamie-font-display: 'Playfair Display', Georgia, serif;
+}
+
+/* --- Container Host --- */
+#saferoam-chatbot-root {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  font-family: var(--roamie-font-body);
+  color: var(--roamie-ink-dark);
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   1. Floating Action Button (FAB)
+   ========================================================================== */
+.roamie-fab-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.roamie-fab {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF7D59 0%, #E76F51 55%, #D65A3C 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--roamie-shadow-fab);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  outline: none;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  animation: roamieIdleFloat 3.8s ease-in-out infinite;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.roamie-fab:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 14px 34px rgba(231, 111, 81, 0.48), 0 6px 16px rgba(27, 27, 30, 0.18);
+}
+
+.roamie-fab:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* Glowing Pulse Ring */
+.roamie-fab-pulse-ring {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(231, 111, 81, 0.5);
+  animation: roamiePulseRing 2.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  pointer-events: none;
+}
+
+/* Unread / Notification Dot Badge */
+.roamie-unread-badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 15px;
+  height: 15px;
+  background-color: #10b981;
+  border: 2.5px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.5);
+  animation: roamieBadgePing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.roamie-unread-badge.hidden {
+  display: none !important;
+}
+
+/* Fab Tooltip Pill */
+.roamie-fab-tooltip {
+  position: absolute;
+  right: 76px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(27, 27, 30, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF;
+  font-family: var(--roamie-font-heading);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s;
+  transform: translateY(-50%) translateX(6px);
+}
+
+.roamie-fab-wrap:hover .roamie-fab-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Tooltip Arrow */
+.roamie-fab-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -5px;
+  transform: translateY(-50%);
+  border-width: 5px 0 5px 5px;
+  border-style: solid;
+  border-color: transparent transparent transparent rgba(27, 27, 30, 0.92);
+}
+
+/* ==========================================================================
+   2. Mascot SVG Graphics & Character Animations
+   ========================================================================== */
+.roamie-mascot-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.roamie-eye {
+  transform-origin: center;
+  animation: roamieEyeBlink 4.2s infinite;
+}
+
+.roamie-wing {
+  transform-origin: bottom left;
+  animation: roamieWingFlutter 3s ease-in-out infinite;
+}
+
+.roamie-glow-layer {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+
+/* Mascot SVG Animation Keyframes */
+@keyframes roamieIdleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes roamiePulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes roamieBadgePing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes roamieEyeBlink {
+  0%, 94%, 98%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes roamieWingFlutter {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-7deg);
+  }
+}
+
+/* ==========================================================================
+   3. Chat Panel Window
+   ========================================================================== */
+.roamie-chat-panel {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: 395px;
+  max-width: calc(100vw - 32px);
+  height: 610px;
+  max-height: calc(100vh - 120px);
+  background: var(--roamie-bg-warm);
+  border: 1px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-lg);
+  box-shadow: var(--roamie-shadow-panel);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 100000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(18px) scale(0.96);
+  transform-origin: bottom right;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              visibility 0.3s;
+}
+
+.roamie-chat-panel.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Backdrop for Mobile / Outside Click Detection */
+.roamie-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 99998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.roamie-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   4. Chat Panel Header
+   ========================================================================== */
+.roamie-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--roamie-border-subtle);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.roamie-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.roamie-header-avatar {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF7D59 0%, #E76F51 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(231, 111, 81, 0.3);
+}
+
+.roamie-online-dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  background-color: #10b981;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+}
+
+.roamie-header-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.roamie-header-title {
+  font-family: var(--roamie-font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--roamie-ink-dark);
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roamie-header-badge {
+  font-family: var(--roamie-font-body);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  background: rgba(42, 157, 143, 0.12);
+  color: var(--roamie-teal);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.roamie-header-sub {
+  font-size: 11px;
+  color: var(--roamie-ink-slate);
+  margin-top: 1px;
+}
+
+.roamie-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roamie-header-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--roamie-ink-slate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.roamie-header-btn:hover {
+  background: rgba(27, 27, 30, 0.06);
+  color: var(--roamie-ink-dark);
+}
+
+.roamie-header-btn.btn-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+/* Breadcrumb Sub-Header Banner */
+.roamie-breadcrumb-bar {
+  background: #F4EFEA;
+  border-bottom: 1px solid var(--roamie-border-subtle);
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--roamie-ink-slate);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.2px;
+}
+
+.roamie-breadcrumb-bar .crumb-root {
+  color: var(--roamie-primary);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.roamie-breadcrumb-bar .crumb-sep {
+  color: #A0AAB8;
+  font-size: 9px;
+}
+
+.roamie-breadcrumb-bar .crumb-curr {
+  color: var(--roamie-ink-dark);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   5. Chat Conversation Viewport
+   ========================================================================== */
+.roamie-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+.roamie-chat-body::-webkit-scrollbar {
+  width: 5px;
+}
+.roamie-chat-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+.roamie-chat-body::-webkit-scrollbar-thumb {
+  background: rgba(27, 27, 30, 0.18);
+  border-radius: 10px;
+}
+
+/* Message Rows */
+.roamie-msg-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  animation: roamieMsgFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.roamie-msg-row.user {
+  flex-direction: row-reverse;
+}
+
+.roamie-msg-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF7D59 0%, #E76F51 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(231, 111, 81, 0.25);
+  margin-top: 2px;
+}
+
+.roamie-msg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 84%;
+}
+
+.roamie-msg-row.user .roamie-msg-content {
+  align-items: flex-end;
+}
+
+/* Speech Bubbles */
+.roamie-bubble {
+  padding: 10px 14px;
+  border-radius: 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.roamie-msg-row.bot .roamie-bubble {
+  background: #FFFFFF;
+  color: var(--roamie-ink-dark);
+  border: 1px solid var(--roamie-border-subtle);
+  border-top-left-radius: 4px;
+  box-shadow: 0 2px 6px rgba(27, 27, 30, 0.04);
+}
+
+.roamie-msg-row.user .roamie-bubble {
+  background: linear-gradient(135deg, #FF7D59 0%, #E76F51 100%);
+  color: #FFFFFF;
+  border-top-right-radius: 4px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(231, 111, 81, 0.3);
+}
+
+@keyframes roamieMsgFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   6. Action Menus & Interactive Buttons
+   ========================================================================== */
+.roamie-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.roamie-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-md);
+  padding: 9px 12px;
+  font-family: var(--roamie-font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--roamie-ink-dark);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 1px 3px rgba(27, 27, 30, 0.03);
+}
+
+.roamie-action-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.roamie-action-icon {
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.roamie-action-btn:hover:not(:disabled) {
+  background: #FAF7F2;
+  border-color: var(--roamie-primary);
+  transform: translateX(2px);
+  color: var(--roamie-primary-hover);
+  box-shadow: 0 3px 8px rgba(231, 111, 81, 0.12);
+}
+
+.roamie-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background: #F3F3F5;
+  border-color: #E2E4E8;
+}
+
+.roamie-action-arrow {
+  color: #A0AAB8;
+  font-size: 12px;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.roamie-action-btn:hover:not(:disabled) .roamie-action-arrow {
+  transform: translateX(3px);
+  color: var(--roamie-primary);
+}
+
+/* Mini Disabled Badge */
+.roamie-coming-soon-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  background: #E5E7EB;
+  color: #6B7280;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.roamie-live-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.15);
+  color: #059669;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Chip Grid Layout for Zones & Quick Selectors */
+.roamie-chip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  width: 100%;
+}
+
+.roamie-chip-btn {
+  background: #FFFFFF;
+  border: 1px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-sm);
+  padding: 8px 10px;
+  font-family: var(--roamie-font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--roamie-ink-dark);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roamie-chip-btn:hover {
+  background: #FAF7F2;
+  border-color: var(--roamie-primary);
+  color: var(--roamie-primary);
+}
+
+/* ==========================================================================
+   7. Information Cards (Zone Safety, Fare Verdict, Hotlines, Reports)
+   ========================================================================== */
+.roamie-info-card {
+  background: #FFFFFF;
+  border: 1px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(27, 27, 30, 0.05);
+  width: 100%;
+}
+
+.roamie-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--roamie-border-subtle);
+  padding-bottom: 8px;
+}
+
+.roamie-card-title-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.roamie-card-title {
+  font-family: var(--roamie-font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--roamie-ink-dark);
+}
+
+.roamie-card-sub {
+  font-size: 10.5px;
+  color: var(--roamie-ink-slate);
+}
+
+/* Risk Chips & Score Pills */
+.roamie-risk-chip {
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.roamie-risk-chip.severe {
+  background: rgba(239, 68, 68, 0.16);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.roamie-risk-chip.moderate {
+  background: rgba(245, 158, 11, 0.16);
+  color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.roamie-risk-chip.low {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.roamie-score-pill {
+  font-family: var(--roamie-font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #1B1B1E;
+  color: #FFFFFF;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.roamie-score-pill.score-severe { color: #f87171; }
+.roamie-score-pill.score-moderate { color: #fbbf24; }
+.roamie-score-pill.score-low { color: #34d399; }
+
+/* Scam Warning List */
+.roamie-scam-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0;
+}
+
+.roamie-scam-item {
+  font-size: 11.5px;
+  color: #991b1b;
+  background: #FEF2F2;
+  border-left: 3px solid #ef4444;
+  padding: 4px 8px;
+  border-radius: 0 4px 4px 0;
+  line-height: 1.35;
+}
+
+.roamie-tip-box {
+  background: #F0FDF4;
+  border-left: 3px solid #10b981;
+  padding: 6px 8px;
+  border-radius: 0 4px 4px 0;
+  font-size: 11px;
+  color: #166534;
+  line-height: 1.35;
+}
+
+.roamie-tip-box strong {
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   8. Fare Verifier Inputs & Verdict
+   ========================================================================== */
+.roamie-fare-input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-md);
+  padding: 12px;
+  width: 100%;
+}
+
+.roamie-input-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--roamie-ink-slate);
+  letter-spacing: 0.5px;
+}
+
+.roamie-price-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roamie-price-field-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.roamie-currency-prefix {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--roamie-ink-slate);
+}
+
+.roamie-price-input {
+  width: 100%;
+  padding: 8px 10px 8px 24px;
+  font-family: var(--roamie-font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-sm);
+  outline: none;
+  background: #FAF7F2;
+  color: var(--roamie-ink-dark);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roamie-price-input:focus {
+  border-color: var(--roamie-primary);
+  box-shadow: 0 0 0 3px rgba(231, 111, 81, 0.15);
+  background: #FFFFFF;
+}
+
+.roamie-btn-calc {
+  padding: 8px 14px;
+  background: var(--roamie-primary);
+  border: none;
+  border-radius: var(--roamie-radius-sm);
+  color: #FFFFFF;
+  font-family: var(--roamie-font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.roamie-btn-calc:hover {
+  background: var(--roamie-primary-hover);
+  transform: translateY(-1px);
+}
+
+.roamie-quick-chips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.roamie-quick-chip {
+  background: #F4EFEA;
+  border: 1px solid var(--roamie-border-subtle);
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--roamie-ink-slate);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.roamie-quick-chip:hover {
+  background: var(--roamie-primary);
+  color: #FFFFFF;
+  border-color: var(--roamie-primary);
+}
+
+/* Verdict Display */
+.roamie-verdict-card {
+  border-radius: var(--roamie-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  width: 100%;
+}
+
+.roamie-verdict-card.verdict-normal {
+  background: #F0FDF4;
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.roamie-verdict-card.verdict-slight {
+  background: #FEFCE8;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.roamie-verdict-card.verdict-high {
+  background: #FEF2F2;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.roamie-verdict-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 8px;
+  border-radius: var(--roamie-radius-sm);
+}
+
+.roamie-stat-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.roamie-stat-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--roamie-ink-slate);
+}
+
+.roamie-stat-val {
+  font-family: var(--roamie-font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--roamie-ink-dark);
+}
+
+/* ==========================================================================
+   9. Emergency Hotlines Contact Cards
+   ========================================================================== */
+.roamie-hotlines-card {
+  background: #FFFFFF;
+  border: 1px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.roamie-contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--roamie-border-subtle);
+}
+
+.roamie-contact-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.roamie-contact-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.roamie-contact-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--roamie-ink-dark);
+}
+
+.roamie-contact-num {
+  font-family: var(--roamie-font-heading);
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--roamie-primary);
+}
+
+.roamie-dial-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--roamie-teal);
+  color: #FFFFFF !important;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: var(--roamie-radius-sm);
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.roamie-dial-btn:hover {
+  background: var(--roamie-teal-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   10. Incident Report Form & Confirmation
+   ========================================================================== */
+.roamie-form {
+  background: #FFFFFF;
+  border: 1px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.roamie-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.roamie-select, .roamie-textarea {
+  width: 100%;
+  padding: 7px 9px;
+  font-family: var(--roamie-font-body);
+  font-size: 12px;
+  border: 1.5px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-sm);
+  background: #FAF7F2;
+  color: var(--roamie-ink-dark);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.roamie-select:focus, .roamie-textarea:focus {
+  border-color: var(--roamie-primary);
+  background: #FFFFFF;
+}
+
+.roamie-textarea {
+  resize: vertical;
+  min-height: 52px;
+}
+
+.roamie-btn-submit {
+  width: 100%;
+  padding: 9px;
+  background: linear-gradient(135deg, #FF7D59 0%, #E76F51 100%);
+  color: #FFFFFF;
+  font-family: var(--roamie-font-heading);
+  font-size: 12.5px;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--roamie-radius-sm);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(231, 111, 81, 0.28);
+  transition: all 0.2s ease;
+}
+
+.roamie-btn-submit:hover {
+  background: var(--roamie-primary-hover);
+  transform: translateY(-1px);
+}
+
+.roamie-report-ref-badge {
+  font-family: var(--roamie-font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  background: #1B1B1E;
+  color: var(--roamie-amber);
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   11. Chat Panel Footer & Navigation Toolbar
+   ========================================================================== */
+.roamie-footer-nav {
+  background: #FFFFFF;
+  border-top: 1px solid var(--roamie-border-subtle);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.roamie-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #F4EFEA;
+  border: 1px solid var(--roamie-border-subtle);
+  border-radius: var(--roamie-radius-sm);
+  padding: 6px 11px;
+  font-family: var(--roamie-font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--roamie-ink-dark);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.roamie-nav-btn:hover {
+  background: #EBE4DC;
+  border-color: var(--roamie-border-medium);
+  color: var(--roamie-primary);
+}
+
+.roamie-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.roamie-footer-indicator {
+  font-size: 10px;
+  color: var(--roamie-ink-slate);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ==========================================================================
+   11b. Text Input Bar & Keyword Matcher Field
+   ========================================================================== */
+.roamie-text-input-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--roamie-border-subtle);
+  flex-shrink: 0;
+}
+
+.roamie-user-text-field {
+  flex: 1;
+  height: 38px;
+  border-radius: var(--roamie-radius-full);
+  border: 1.5px solid var(--roamie-border-medium);
+  background: #FAF7F2;
+  padding: 0 14px;
+  font-family: var(--roamie-font-body);
+  font-size: 12px;
+  color: var(--roamie-ink-dark);
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.roamie-user-text-field:focus {
+  border-color: var(--roamie-primary);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(231, 111, 81, 0.15);
+}
+
+.roamie-user-text-field::placeholder {
+  color: var(--roamie-ink-slate);
+  font-size: 11.5px;
+}
+
+.roamie-send-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--roamie-primary);
+  color: #FFFFFF;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.roamie-send-btn:hover {
+  background: var(--roamie-primary-hover);
+  transform: scale(1.06);
+}
+
+.roamie-send-btn:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   11c. Decision Helper & Recommendation Cards
+   ========================================================================== */
+.roamie-rec-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--roamie-border-medium);
+  border-radius: var(--roamie-radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.roamie-rec-header {
+  border-bottom: 1px solid var(--roamie-border-subtle);
+  padding-bottom: 8px;
+}
+
+.roamie-rec-title {
+  font-family: var(--roamie-font-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--roamie-ink-dark);
+  margin-bottom: 3px;
+}
+
+.roamie-rec-meta {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--roamie-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.roamie-rec-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.roamie-rec-sec-title {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--roamie-ink-slate);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.roamie-rec-spots-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roamie-rec-spot-item {
+  font-size: 11.5px;
+  color: var(--roamie-ink-dark);
+  background: #FDFBF7;
+  border: 1px solid var(--roamie-border-subtle);
+  padding: 5px 8px;
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+.roamie-rec-transport-box {
+  background: #EFF6FF;
+  border-left: 3px solid #3B82F6;
+  padding: 6px 8px;
+  border-radius: 0 4px 4px 0;
+  font-size: 11px;
+  color: #1E40AF;
+  line-height: 1.35;
+}
+
+.roamie-rec-badge-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--roamie-primary);
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
+/* ==========================================================================
+   12. Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 480px) {
+  #saferoam-chatbot-root {
+    bottom: 16px;
+    right: 16px;
+  }
+
+  .roamie-chat-panel {
+    bottom: 0;
+    right: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 85vh;
+    max-height: 85vh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: none;
+  }
+
+  .roamie-fab-tooltip {
+    display: none !important;
+  }
+}

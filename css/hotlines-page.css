@@ -1,0 +1,381 @@
+/* ==========================================================================
+   SafeRoam - Emergency Hotlines Dedicated Stylesheet
+   Matches visual design mockup with mint background (#E8F6F3) & lime (#7ED321) accents
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+:root {
+  --hotlines-bg-mint: #E8F6F3;
+  --hotlines-accent-lime: #7ED321;
+  --hotlines-accent-lime-hover: #8FE629;
+  --hotlines-accent-orange: #E25B2D;
+  --hotlines-accent-orange-hover: #D04E20;
+  --hotlines-title-dark: #171E27;
+  --hotlines-pill-dark: #171E27;
+  --hotlines-font-serif: 'Playfair Display', Georgia, serif;
+  --hotlines-font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --hotlines-font-display: 'Space Grotesk', var(--hotlines-font-sans);
+}
+
+/* Page Background Overrides */
+body.hotlines-page-root {
+  background-color: var(--hotlines-bg-mint) !important;
+  color: var(--hotlines-title-dark);
+  font-family: var(--hotlines-font-sans);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.hotlines-main-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ==========================================================================
+   1. Page Header Section (Eyebrow, Serif Title, Universal Dial Button)
+   ========================================================================== */
+.hotlines-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.hotlines-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hotlines-eyebrow {
+  font-family: var(--hotlines-font-display);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #E25B2D;
+  margin: 0;
+}
+
+.hotlines-serif-title {
+  font-family: var(--hotlines-font-serif);
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 700;
+  color: var(--hotlines-title-dark);
+  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+
+.btn-dial-universal {
+  background: var(--hotlines-accent-orange);
+  color: #FFFFFF !important;
+  font-family: var(--hotlines-font-display);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border-radius: 9999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(226, 91, 45, 0.4);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-dial-universal:hover {
+  background: var(--hotlines-accent-orange-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(226, 91, 45, 0.55);
+}
+
+.btn-dial-universal:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   2. Horizontal Category Filter Pills
+   ========================================================================== */
+.hotlines-filters-scroll {
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 32px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.hotlines-filters-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.hotlines-filter-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.hotlines-pill-btn {
+  background: var(--hotlines-pill-dark);
+  color: #94A3B8;
+  font-family: var(--hotlines-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 9px 20px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hotlines-pill-btn:hover {
+  color: #FFFFFF;
+  background: #222B38;
+  transform: translateY(-1px);
+}
+
+.hotlines-pill-btn.active {
+  background: var(--hotlines-pill-dark);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 4px 14px rgba(23, 30, 39, 0.25);
+}
+
+/* ==========================================================================
+   3. Hotlines Dynamic Cards Grid (4-Columns Responsive)
+   ========================================================================== */
+.hotlines-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 1100px) {
+  .hotlines-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 840px) {
+  .hotlines-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 540px) {
+  .hotlines-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .hotlines-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .btn-dial-universal {
+    width: 100%;
+  }
+}
+
+/* Base Hotline Card */
+.hotline-card-box {
+  border-radius: 20px;
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hotline-card-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+/* Subtle Dark Tinted Background Palette Variants (as in mockup) */
+.card-tint-navy {
+  background-color: #131929;
+  border-color: rgba(59, 130, 246, 0.16);
+}
+
+.card-tint-brown {
+  background-color: #241816;
+  border-color: rgba(231, 111, 81, 0.16);
+}
+
+.card-tint-forest {
+  background-color: #112316;
+  border-color: rgba(16, 185, 129, 0.16);
+}
+
+.card-tint-burgundy {
+  background-color: #291016;
+  border-color: rgba(244, 63, 94, 0.16);
+}
+
+.card-tint-purple {
+  background-color: #1C142A;
+  border-color: rgba(168, 85, 247, 0.16);
+}
+
+.card-tint-teal {
+  background-color: #0E2325;
+  border-color: rgba(42, 157, 143, 0.16);
+}
+
+/* Card Content Stack */
+.hotline-card-top {
+  display: flex;
+  flex-direction: column;
+}
+
+.hotline-card-title {
+  font-family: var(--hotlines-font-sans);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0;
+  line-height: 1.35;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Inset Dark Number & Copy Strip */
+.hotline-number-strip {
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 12px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hotline-num-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.phone-lime-svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--hotlines-accent-lime);
+  flex-shrink: 0;
+}
+
+.hotline-num-text {
+  font-family: var(--hotlines-font-display);
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--hotlines-accent-lime);
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+
+.btn-card-copy {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: #CBD5E1;
+  font-family: var(--hotlines-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.btn-card-copy:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-card-copy.copied {
+  background: rgba(126, 211, 33, 0.2);
+  color: var(--hotlines-accent-lime);
+  border-color: var(--hotlines-accent-lime);
+}
+
+.copy-square-icon {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  display: inline-block;
+  opacity: 0.85;
+}
+
+/* Full-Width Lime Call Button */
+.btn-card-call {
+  width: 100%;
+  height: 44px;
+  background: var(--hotlines-accent-lime);
+  color: #000000 !important;
+  font-family: var(--hotlines-font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(126, 211, 33, 0.3);
+}
+
+.btn-card-call:hover {
+  background: var(--hotlines-accent-lime-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(126, 211, 33, 0.45);
+}
+
+.btn-card-call:active {
+  transform: translateY(0);
+}
+
+/* Empty State / No Results */
+.hotlines-empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  background: #171E27;
+  border-radius: 20px;
+  color: #CBD5E1;
+}
+
+.hotlines-empty-state h3 {
+  font-family: var(--hotlines-font-serif);
+  font-size: 24px;
+  color: #FFFFFF;
+  margin: 0 0 8px;
+}

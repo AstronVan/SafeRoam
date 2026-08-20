@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRoam — Delhi Risk Dashboard &amp; Intelligence Tools</title>
+  <meta name="description" content="Full-page scam heatmap cluster engine, community radar, price checker, and regional safety trust scores for travelers in Delhi, India." />
+  
+  <!-- Leaflet.js CSS (Free, Open-Source Interactive Map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pricing.css" />
+  <link rel="stylesheet" href="css/auth-modal.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body class="delhi-body-root">
+
+  <!-- Global Header (Matches Homepage Exactly) -->
+  <header class="site-header">
+    <div class="container header-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" id="header-logo-link">
+        <img src="logo.png" alt="SafeRoam Logo" class="logo-icon-img" width="38" height="38" />
+        <span class="brand-name">SafeRoam</span>
+      </a>
+
+      <!-- Main Navigation -->
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link" id="nav-home">HOME</a>
+        <a href="discover.html" class="nav-link" id="nav-discover">DISCOVER</a>
+        <a href="explore.html" class="nav-link active" id="nav-explore">EXPLORE</a>
+        <a href="about.html" class="nav-link" id="nav-about">ABOUT</a>
+        <a href="hotlines.html" class="nav-link" id="nav-hotlines">HOTLINES</a>
+      </nav>
+
+      <!-- Action Items -->
+      <div class="header-actions">
+        <button class="btn-auth-pill" id="btn-login-signup">LOGIN / SIGN UP</button>
+        <div class="avatar-badge" title="Demo User Profile">S</div>
+        <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Flow -->
+  <main>
+
+    <!-- =========================================================================
+         1. Hero / Regional Overview Section (Warm Tourism-Inspired Atmosphere)
+         ========================================================================= -->
+    <section class="delhi-hero-section" data-theme="light">
+      <!-- Ambient Animated Glowing Mesh Gradients -->
+      <div class="hero-ambient-mesh" aria-hidden="true">
+        <div class="mesh-blob blob-terracotta"></div>
+        <div class="mesh-blob blob-amber"></div>
+        <div class="mesh-blob blob-azure"></div>
+      </div>
+
+      <!-- Topographic Contour & Cartographic Coordinates Overlay -->
+      <div class="hero-topo-overlay" aria-hidden="true">
+        <svg class="topo-svg" viewBox="0 0 1440 420" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+          <path d="M-80 90 C 200 30, 500 180, 850 80 C 1150 -10, 1380 140, 1550 60" stroke="#6B705C" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.35"/>
+          <path d="M-60 160 C 180 100, 480 240, 820 150 C 1120 70, 1360 210, 1530 140" stroke="#6B705C" stroke-width="1.2" opacity="0.25"/>
+          <path d="M-100 240 C 150 160, 460 310, 800 220 C 1100 140, 1340 280, 1560 210" stroke="#6B705C" stroke-width="1.4" opacity="0.32"/>
+          <circle cx="210" cy="130" r="3.5" fill="#E76F51" opacity="0.7"/>
+          <circle cx="210" cy="130" r="12" stroke="#E76F51" stroke-width="1" opacity="0.35"/>
+          <text x="232" y="134" fill="#5E6472" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="700" letter-spacing="1" opacity="0.6">28°38'N · 77°13'E (DELHI NCT)</text>
+        </svg>
+      </div>
+
+      <div class="container delhi-hero-container">
+        <!-- Top Breadcrumb Navigation -->
+        <div class="delhi-breadcrumb-bar">
+          <div class="breadcrumb-nav">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="explore.html">Explore Cities</a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-active">Delhi (NCT)</span>
+          </div>
+        </div>
+
+        <div class="delhi-hero-content">
+          <!-- Animated / Styled Kicker Badge -->
+          <div class="hero-kicker-badge">
+            <span class="kicker-pulse-beacon">
+              <span class="beacon-ping"></span>
+              <span class="beacon-core"></span>
+            </span>
+            <span class="kicker-num">01</span>
+            <span class="kicker-sep">—</span>
+            <span class="kicker-label">DELHI (NCT) REGIONAL RADAR</span>
+          </div>
+
+          <h1 class="delhi-hero-headline">Delhi Tourism Risk &amp; Incident Radar</h1>
+          <p class="delhi-hero-subtext">
+            Geospatial scam hotspots, community incident reports, fare price calculator, and regional safety trust scores for travelers in the National Capital Territory.
+          </p>
+
+          <!-- Real-time Metadata Chips (Warm Palette) -->
+          <div class="delhi-meta-tags-row">
+            <div class="meta-chip chip-live">
+              <span class="pulse-dot-terracotta"></span>
+              <span>Live GPS Monitoring</span>
+            </div>
+            <div class="meta-chip chip-teal">
+              <span>🛡️ Safety Index:</span>
+              <strong style="color: #2A9D8F; margin-left: 4px;">68 / 100</strong>
+            </div>
+            <div class="meta-chip chip-amber">
+              <span>📍 7 Threat Clusters · 31 Heritage Sites</span>
+            </div>
+            <div class="meta-chip chip-terracotta">
+              <span>🚨 Tourist Police Desk:</span>
+              <strong style="color: #E76F51; margin-left: 4px;">112 / +91-11-23345678</strong>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Jump Pills -->
+          <div class="delhi-quick-nav-pills">
+            <a href="#delhi-scam-map-card" class="delhi-jump-pill">
+              <span>🗺️</span>
+              <span>Spatial Heatmap</span>
+            </a>
+            <a href="#community-radar-section" class="delhi-jump-pill">
+              <span>📡</span>
+              <span>Community Radar</span>
+            </a>
+            <a href="#pricing-engine-section" class="delhi-jump-pill highlight-pill">
+              <span>🧮</span>
+              <span>Fare &amp; Price Calculator</span>
+            </a>
+            <a href="#regional-safety-scores-section" class="delhi-jump-pill">
+              <span>🛡️</span>
+              <span>Safety Scores</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         2. Deep-Dive Section: Spatial Risk Engine, Radar & Interactive Tools (Dark Obsidian)
+         ========================================================================= -->
+    <section class="delhi-dark-deepdive-section" data-theme="dark">
+      <div class="container">
+
+        <!-- =====================================================================
+             A. Full-Page Spatial Risk & Hotspot Cluster Engine (Top Card)
+             ===================================================================== -->
+        <section class="heatmap-engine-card pillar-card" id="delhi-scam-map-card">
+          <div class="card-spotlight-glow"></div>
+          
+          <div class="engine-card-header">
+            <div class="engine-title-group">
+              <div class="eyebrow-label">SPATIAL RISK ENGINE</div>
+              <h2 class="engine-card-title">Spatial Risk &amp; Hotspot Cluster Engine</h2>
+              <p class="engine-card-subtitle">Statistical Z-Score detection against baseline taxi &amp; tour quotes</p>
+            </div>
+
+            <!-- Top-Right Legend (Terracotta, Amber, Azure Dots) -->
+            <div class="map-legend-pills">
+              <div class="legend-item"><span class="legend-dot dot-severe"></span> Severe Risk</div>
+              <div class="legend-item"><span class="legend-dot dot-moderate"></span> Moderate</div>
+              <div class="legend-item"><span class="legend-dot dot-low"></span> Safe / Low</div>
+            </div>
+          </div>
+
+          <!-- Leaflet Map Container (Full Width) -->
+          <div class="map-container-wrap">
+            <div id="delhi-scam-map"></div>
+
+            <!-- Bottom Left Live GPS Simulation HUD -->
+            <div class="map-hud-footer" id="gps-hud-coordinates">
+              <span class="pulse-dot-terracotta"></span> Simulated GPS: 28.6139° N, 77.2090° E
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             B. Community Radar — Below Cluster Engine in Flashcard Format
+             ===================================================================== -->
+        <section class="community-radar-section" id="community-radar-section">
+          <div class="radar-header-toolbar">
+            <div class="radar-title-group">
+              <div class="eyebrow-label">COMMUNITY INTELLIGENCE</div>
+              <div class="radar-title-label">
+                <span>Community Radar</span>
+                <span class="radar-subtitle-note">(Hyperlocal Incidents &amp; Tips)</span>
+              </div>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div class="radar-category-tabs">
+              <button class="cat-filter-chip active" data-category="ALL">ALL</button>
+              <button class="cat-filter-chip" data-category="TOOLS" style="color: var(--cat-tools);">TOOLS</button>
+              <button class="cat-filter-chip" data-category="SCAMS" style="color: var(--cat-scams);">SCAMS</button>
+              <button class="cat-filter-chip" data-category="ACTIVITIES" style="color: var(--cat-activities);">ACTIVITIES</button>
+              <button class="cat-filter-chip" data-category="PLACES" style="color: var(--cat-places);">PLACES</button>
+              <button class="cat-filter-chip" data-category="FOOD" style="color: var(--cat-food);">FOOD</button>
+            </div>
+          </div>
+
+          <!-- Multi-Column Grid of Flashcards (3D Hover Tilt & Spotlight Glow) -->
+          <div class="radar-grid-feed" id="radar-feed-container">
+            <!-- Rendered dynamically via js/main.js & data.js -->
+          </div>
+
+          <!-- Pagination: Show More Button -->
+          <div class="radar-pagination-wrap" id="radar-pagination-wrap" style="display: none;">
+            <button type="button" class="btn-radar-show-more" id="btn-radar-show-more">
+              <span class="btn-text">Show More</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             C. Side-by-Side Row: Price Checker (Left) | Safety Score (Right)
+             ===================================================================== -->
+        <div class="bottom-tools-grid">
+
+          <!-- Left Column: Price Checker Card -->
+          <section class="pricing-anomaly-card pillar-card" id="pricing-engine-section">
+            <div class="card-spotlight-glow"></div>
+
+            <!-- Card Header -->
+            <div class="pricing-card-header">
+              <div class="pricing-calc-icon-chip">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+                  <line x1="8" y1="6" x2="16" y2="6"></line>
+                  <line x1="16" y1="14" x2="16" y2="18"></line>
+                  <path d="M16 10h.01"></path>
+                  <path d="M12 10h.01"></path>
+                  <path d="M8 10h.01"></path>
+                  <path d="M12 14h.01"></path>
+                  <path d="M8 14h.01"></path>
+                  <path d="M12 18h.01"></path>
+                  <path d="M8 18h.01"></path>
+                </svg>
+              </div>
+              <div class="pricing-header-texts">
+                <div class="eyebrow-label">FARE TRANSPARENCY &amp; SANITY</div>
+                <h2 class="pricing-card-title">Price Checker &amp; Fare Calculator</h2>
+                <p class="pricing-card-subtitle">Statistical Z-Score detection, Metro comparison &amp; Govt meter rates</p>
+              </div>
+            </div>
+
+            <!-- Form Fields Grid -->
+            <div class="pricing-form-grid">
+              <!-- Service Type Dropdown -->
+              <div class="pricing-field-group">
+                <label class="pricing-field-label" for="pricing-service-type">Service Type</label>
+                <select id="pricing-service-type" class="pricing-select-input">
+                  <option value="auto_rickshaw" selected>Tuk-Tuk / Auto Rickshaw (Govt Meter)</option>
+                  <option value="airport_taxi">Metered Cab / Airport Taxi</option>
+                  <option value="private_day_cab">Private Cab (8hr / 80km)</option>
+                  <option value="heritage_guide">Tour Package / Heritage Guide</option>
+                  <option value="metro_express">Ride-share / Airport Express Metro</option>
+                </select>
+              </div>
+
+              <!-- Quoted Price Input -->
+              <div class="pricing-field-group">
+                <label class="pricing-field-label" for="pricing-quoted-price">Driver's Quoted Price (₹ INR, Optional)</label>
+                <input
+                  type="number"
+                  id="pricing-quoted-price"
+                  class="pricing-text-input"
+                  placeholder="e.g. 700 (or leave empty for meter)"
+                  min="10"
+                  step="10"
+                />
+              </div>
+
+              <!-- Pickup Location Dropdown -->
+              <div class="pricing-field-group">
+                <label class="pricing-field-label" for="pricing-pickup-location">📍 Pickup Location</label>
+                <select id="pricing-pickup-location" class="pricing-select-input">
+                  <optgroup label="Transport Hubs">
+                    <option value="28.6429,77.2190">New Delhi Railway Station (NDLS)</option>
+                    <option value="28.6562,77.2300">Old Delhi Railway Station</option>
+                    <option value="28.5891,77.2530">Hazrat Nizamuddin Railway Station</option>
+                    <option value="28.6679,77.2285">Kashmere Gate ISBT</option>
+                    <option value="28.6469,77.3160">Anand Vihar ISBT</option>
+                    <option value="28.5665,77.1197">IGI Airport T1</option>
+                    <option value="28.5562,77.1000" selected>IGI Airport T2 / T3</option>
+                  </optgroup>
+                  <optgroup label="Major Markets & Shopping Trails">
+                    <option value="28.6280,77.2090">Connaught Place (Inner/Outer Circle)</option>
+                    <option value="28.6255,77.2182">Janpath Market</option>
+                    <option value="28.6506,77.2303">Chandni Chowk</option>
+                    <option value="28.5724,77.1994">Sarojini Nagar Market</option>
+                    <option value="28.5677,77.2433">Lajpat Nagar Central Market</option>
+                    <option value="28.6514,77.1907">Karol Bagh Market</option>
+                    <option value="28.5714,77.2088">Dilli Haat INA</option>
+                    <option value="28.5286,77.2188">Select CITYWALK Saket</option>
+                  </optgroup>
+                  <optgroup label="Monuments & Cultural Heritage">
+                    <option value="28.6129,77.2295">India Gate / Kartavya Path</option>
+                    <option value="28.6562,77.2410">Red Fort (Lal Qila)</option>
+                    <option value="28.5245,77.1855">Qutub Minar</option>
+                    <option value="28.5933,77.2507">Humayun's Tomb</option>
+                    <option value="28.5535,77.2588">Lotus Temple</option>
+                    <option value="28.6127,77.2773">Akshardham Temple</option>
+                    <option value="28.6264,77.2091">Gurudwara Bangla Sahib</option>
+                    <option value="28.6507,77.2334">Jama Masjid</option>
+                    <option value="28.5532,77.1947">Hauz Khas Village</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- Drop Location Dropdown -->
+              <div class="pricing-field-group">
+                <label class="pricing-field-label" for="pricing-drop-location">🎯 Drop Location</label>
+                <select id="pricing-drop-location" class="pricing-select-input">
+                  <optgroup label="Transport Hubs">
+                    <option value="28.6429,77.2190">New Delhi Railway Station (NDLS)</option>
+                    <option value="28.6562,77.2300">Old Delhi Railway Station</option>
+                    <option value="28.5891,77.2530">Hazrat Nizamuddin Railway Station</option>
+                    <option value="28.6679,77.2285">Kashmere Gate ISBT</option>
+                    <option value="28.6469,77.3160">Anand Vihar ISBT</option>
+                    <option value="28.5665,77.1197">IGI Airport T1</option>
+                    <option value="28.5562,77.1000">IGI Airport T2 / T3</option>
+                  </optgroup>
+                  <optgroup label="Major Markets & Shopping Trails">
+                    <option value="28.6280,77.2090" selected>Connaught Place (Inner/Outer Circle)</option>
+                    <option value="28.6255,77.2182">Janpath Market</option>
+                    <option value="28.6506,77.2303">Chandni Chowk</option>
+                    <option value="28.5724,77.1994">Sarojini Nagar Market</option>
+                    <option value="28.5677,77.2433">Lajpat Nagar Central Market</option>
+                    <option value="28.6514,77.1907">Karol Bagh Market</option>
+                    <option value="28.5714,77.2088">Dilli Haat INA</option>
+                    <option value="28.5286,77.2188">Select CITYWALK Saket</option>
+                  </optgroup>
+                  <optgroup label="Monuments & Cultural Heritage">
+                    <option value="28.6129,77.2295">India Gate / Kartavya Path</option>
+                    <option value="28.6562,77.2410">Red Fort (Lal Qila)</option>
+                    <option value="28.5245,77.1855">Qutub Minar</option>
+                    <option value="28.5933,77.2507">Humayun's Tomb</option>
+                    <option value="28.5535,77.2588">Lotus Temple</option>
+                    <option value="28.6127,77.2773">Akshardham Temple</option>
+                    <option value="28.6264,77.2091">Gurudwara Bangla Sahib</option>
+                    <option value="28.6507,77.2334">Jama Masjid</option>
+                    <option value="28.5532,77.1947">Hauz Khas Village</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- Full-Width Route / Scope Description -->
+              <div class="pricing-field-group full-width">
+                <div class="pricing-route-header-flex">
+                  <label class="pricing-field-label" for="pricing-route-scope">Route / Scope Description</label>
+                  <span id="route-distance-chip" class="route-distance-chip">~17.7 km estimated route</span>
+                </div>
+                <input
+                  type="text"
+                  id="pricing-route-scope"
+                  class="pricing-text-input"
+                  placeholder="e.g. IGI Airport T2 / T3 to Connaught Place / Paharganj (18km)"
+                />
+              </div>
+            </div>
+
+            <!-- Full-Width Terracotta Action Button -->
+            <button type="button" class="btn-evaluate-pricing-action" id="btn-evaluate-pricing-risk">
+              <span>✨</span>
+              <span>Calculate Govt Fare &amp; Evaluate Pricing Risk</span>
+            </button>
+
+            <!-- Dynamic Output / Verdict Box -->
+            <div class="pricing-verdict-box" id="pricing-verdict-box">
+              <!-- Populated dynamically via js/pricing-engine.js -->
+            </div>
+          </section>
+
+          <!-- Right Column: Safety Score (Regional Safety Scores Card) -->
+          <section class="safety-score-card-wrapper pillar-card" id="regional-safety-scores-section">
+            <div class="card-spotlight-glow"></div>
+
+            <div class="safety-score-header">
+              <div class="safety-score-icon-chip">🛡️</div>
+              <div>
+                <div class="eyebrow-label">HYPERLOCAL TRUST METRICS</div>
+                <h2 class="pricing-card-title">Regional Safety Scores</h2>
+                <p class="pricing-card-subtitle">Hyperlocal trust scores per monitored zone &amp; tourist corridor</p>
+              </div>
+            </div>
+
+            <!-- Circular Gauge Cards Scrollable Grid -->
+            <div class="safety-scores-scroll-grid" id="regional-scores-grid">
+              <!-- Rendered dynamically via js/main.js & data.js -->
+            </div>
+
+            <!-- Subsection: Landmark Safety Index (Derived Proximity Threat Scores) -->
+            <div class="landmark-safety-index-block" id="landmark-safety-index-block">
+              <div class="landmark-index-header">
+                <div>
+                  <h3 class="landmark-index-title">Landmark Safety Index</h3>
+                  <p class="landmark-index-subtitle">Proximity-derived scam &amp; tout threat ratings (31 Monitored Sites)</p>
+                </div>
+                <!-- Quick Filter Chips -->
+                <div class="landmark-filter-pills">
+                  <button class="landmark-pill-btn active" data-landmark-filter="ALL">All (31)</button>
+                  <button class="landmark-pill-btn" data-landmark-filter="severe">Severe</button>
+                  <button class="landmark-pill-btn" data-landmark-filter="moderate">Moderate</button>
+                  <button class="landmark-pill-btn" data-landmark-filter="low">Low Risk</button>
+                </div>
+              </div>
+
+              <!-- Compact Scannable List -->
+              <div class="landmark-safety-list-wrap" id="landmark-safety-list-container">
+                <!-- Populated dynamically via js/main.js -->
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Driver "Show & Pay" Hindi Flashcard Modal -->
+  <div id="driver-flashcard-modal" class="driver-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="driver-modal-backdrop" id="driver-modal-backdrop"></div>
+    <div class="driver-modal-dialog">
+      <div class="driver-modal-header">
+        <div class="driver-modal-badge">
+          <span class="flag-icon">🇮🇳</span>
+          <span>OFFICIAL FARE ADVISORY / चालक सूचना</span>
+        </div>
+        <button type="button" class="driver-modal-close-btn" id="btn-close-driver-modal" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="driver-modal-content">
+        <div class="driver-modal-prompt-label">DRIVER FARE CARD • सीधे ड्राइवर को दिखाएं</div>
+        <div class="driver-modal-hindi-box">
+          <p class="driver-modal-hindi-text" id="driver-flashcard-text">
+            दिल्ली सरकार का ऑफिशियल किराया: ₹<span id="driver-flashcard-fare">205</span>. कृपया मीटर चालू करें।
+          </p>
+        </div>
+        <div class="driver-modal-meta-row">
+          <div class="driver-modal-sub-en">
+            Official Delhi Regulated Rate: ₹<span id="driver-flashcard-fare-en">205</span> • Regulated Rate
+          </div>
+          <div class="driver-modal-route-sub" id="driver-flashcard-route">
+            Route: IGI Airport T2 / T3 ➔ Connaught Place (~17.7 km)
+          </div>
+        </div>
+      </div>
+      <div class="driver-modal-footer">
+        <button type="button" class="btn-driver-modal-dismiss" id="btn-dismiss-driver-modal">
+          <span>✓</span> Done / बंद करें
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Footer (Matches Homepage Exactly) -->
+  <footer class="site-footer" data-theme="dark">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        &copy; 2026 SafeRoam Technologies Inc. Real-time spatial threat detection for global travelers.
+      </div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="discover.html" class="footer-link">Discover</a>
+        <a href="explore.html" class="footer-link">Explore Cities</a>
+        <a href="hotlines.html" class="footer-link">Emergency Hotlines</a>
+        <a href="about.html" class="footer-link">Methodology</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SafeRoam Firebase Auth Modal (Login / Sign Up) -->
+  <div id="auth-modal" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-card" id="authModalCard">
+      <!-- Top-Right Orange Close Icon -->
+      <button type="button" class="auth-modal-close-btn" id="authModalCloseBtn" aria-label="Close modal">&times;</button>
+      
+      <!-- Header -->
+      <div class="auth-modal-header">
+        <h2 class="auth-modal-title" id="authModalTitle">Create Your Account / Login</h2>
+        <p class="auth-modal-subtitle" id="authModalSubtitle">Join SafeRoam to unlock real-time safety radars and verified alerts</p>
+      </div>
+
+      <!-- Real-time Status / Error / Success Notification Alert -->
+      <div class="auth-status-alert" id="authStatusAlert" role="alert" style="display: none;"></div>
+
+      <!-- Social Auth Buttons -->
+      <div class="auth-social-stack">
+        <!-- Google Sign-In Pill Button -->
+        <button type="button" class="social-auth-pill-btn" id="googleLoginBtn">
+          <span class="social-icon-badge">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.3 9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/>
+              <path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12 0 12s.7 2.3 1.9 4.7l3.7-2.9z"/>
+              <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.3-6.4-5.2L1.9 16C3.7 19.7 7.5 23 12 23z"/>
+            </svg>
+          </span>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Apple Sign-In Pill Button -->
+        <button type="button" class="social-auth-pill-btn" id="appleLoginBtn">
+          <span class="social-icon-badge">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="#000000" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.85-.92.04-2.06.62-2.73 1.39-.58.67-1.1 1.74-.96 2.77 1.03.08 2.11-.53 2.77-1.31z"/>
+            </svg>
+          </span>
+          <span>Continue with Apple</span>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="auth-divider-row">
+        <span>or use email</span>
+      </div>
+
+      <!-- Email & Password Form -->
+      <form id="authForm" class="auth-form-stack" novalidate>
+        <!-- Email Input with User Icon Wrapper -->
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <input
+            type="email"
+            id="authEmail"
+            class="auth-text-input"
+            placeholder="Email address"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Password Input with Lock Icon Wrapper -->
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <input
+            type="password"
+            id="authPassword"
+            class="auth-text-input"
+            placeholder="Password"
+            required
+            autocomplete="current-password"
+            minlength="6"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-submit-btn" id="authSubmitBtn">
+          <span>Sign Up / Login</span>
+        </button>
+      </form>
+
+      <!-- Footer Navigation & Toggles -->
+      <div class="auth-modal-footer">
+        <a href="#" class="auth-link" id="authForgotPasswordLink">Forgot Password?</a>
+        <div class="auth-toggle-row">
+          <span class="auth-toggle-text" id="authTogglePrompt">New to SafeRoam?</span>
+          <button type="button" class="auth-link-btn" id="authModeToggleBtn">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- SafeRoam Runtime Environment Config -->
+  <script src="js/env.js"></script>
+
+  <!-- Supabase Official JS Client SDK (Synchronous Global) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- SafeRoam Supabase Client Bridge (Module & Universal Global) -->
+  <script type="module" src="js/supabase-client.js"></script>
+
+  <!-- SafeRoam Core Scripts & Datasets -->
+  <script src="js/lenis.min.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script src="js/scroll-choreography.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/delhi-boundary.js"></script>
+  <script src="js/delhi-landmarks.js"></script>
+  <script src="js/pricing-data.js"></script>
+  <script src="js/pricing-engine.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cursor-glow.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <!-- SafeRoam Firebase Auth Entrypoint -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
+

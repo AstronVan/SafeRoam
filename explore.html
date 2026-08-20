@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeRoam — Explore Cities</title>
+  <meta name="description" content="Discover cities with real-time scam heatmaps, regional safety scores, and crowd-sourced safety radar." />
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth-modal.css" />
+  <link rel="stylesheet" href="css/chatbot.css" />
+  <link rel="icon" type="image/png" href="logo.png" />
+</head>
+<body class="explore-body" data-theme="light">
+
+  <!-- Header with Light/Pastel Theme Adaptations (Image 2) -->
+  <header class="site-header explore-header-theme">
+    <div class="container header-container">
+      <!-- Brand Logo -->
+      <a href="index.html" class="brand-logo" id="header-logo-link">
+        <img src="logo.png" alt="SafeRoam Logo" class="logo-icon-img" width="38" height="38" />
+        <span class="brand-name">SafeRoam</span>
+      </a>
+
+      <!-- Main Navigation -->
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link" id="nav-home">HOME</a>
+        <a href="discover.html" class="nav-link" id="nav-discover">DISCOVER</a>
+        <a href="explore.html" class="nav-link active" id="nav-explore">EXPLORE</a>
+        <a href="about.html" class="nav-link" id="nav-about">ABOUT</a>
+        <a href="hotlines.html" class="nav-link" id="nav-hotlines">HOTLINES</a>
+      </nav>
+
+      <!-- Action Items -->
+      <div class="header-actions">
+        <button class="btn-auth-pill" id="btn-login-signup">LOGIN / SIGN UP</button>
+        <div class="avatar-badge" title="Demo User Profile">S</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Explore Section (Image 2) -->
+  <main class="container explore-hero-area" data-theme="light">
+    <div class="explore-title-row">
+      <h1 class="explore-heading">Explore</h1>
+      <p class="explore-subtitle">
+        Pick a feeling. We'll point you to its coordinates.
+      </p>
+    </div>
+
+    <!-- City Flashcards Grid (Delhi live, others coming soon) -->
+    <div class="city-grid" id="explore-city-grid">
+      <!-- Generated dynamically via js/main.js & data.js -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" data-theme="dark">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        &copy; 2026 SafeRoam Technologies Inc. Real-time spatial threat detection for global travelers.
+      </div>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="discover.html" class="footer-link">Discover</a>
+        <a href="explore.html" class="footer-link">Explore Cities</a>
+        <a href="hotlines.html" class="footer-link">Hotlines</a>
+        <a href="about.html" class="footer-link">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SafeRoam Firebase Auth Modal (Login / Sign Up) -->
+  <div id="auth-modal" class="auth-modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="auth-modal-card" id="authModalCard">
+      <!-- Top-Right Orange Close Icon -->
+      <button type="button" class="auth-modal-close-btn" id="authModalCloseBtn" aria-label="Close modal">&times;</button>
+      
+      <!-- Header -->
+      <div class="auth-modal-header">
+        <h2 class="auth-modal-title" id="authModalTitle">Create Your Account / Login</h2>
+        <p class="auth-modal-subtitle" id="authModalSubtitle">Join SafeRoam to unlock real-time safety radars and verified alerts</p>
+      </div>
+
+      <!-- Real-time Status / Error / Success Notification Alert -->
+      <div class="auth-status-alert" id="authStatusAlert" role="alert" style="display: none;"></div>
+
+      <!-- Social Auth Buttons -->
+      <div class="auth-social-stack">
+        <!-- Google Sign-In Pill Button -->
+        <button type="button" class="social-auth-pill-btn" id="googleLoginBtn">
+          <span class="social-icon-badge">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+              <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.5 1 3.7 3.6 1.9 7.3l3.7 2.9C6.5 7.3 9 5 12 5z"/>
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.6h6.5c-.3 1.5-1.1 2.8-2.4 3.7l3.7 2.9c2.2-2 3.7-5 3.7-8.9z"/>
+              <path fill="#FBBC05" d="M5.6 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.9 7.3C.7 9.7 0 12 0 12s.7 2.3 1.9 4.7l3.7-2.9z"/>
+              <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3 0-5.5-2.3-6.4-5.2L1.9 16C3.7 19.7 7.5 23 12 23z"/>
+            </svg>
+          </span>
+          <span>Continue with Google</span>
+        </button>
+
+        <!-- Apple Sign-In Pill Button -->
+        <button type="button" class="social-auth-pill-btn" id="appleLoginBtn">
+          <span class="social-icon-badge">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="#000000" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.61-.75 1.04-1.8 0.92-2.85-.92.04-2.06.62-2.73 1.39-.58.67-1.1 1.74-.96 2.77 1.03.08 2.11-.53 2.77-1.31z"/>
+            </svg>
+          </span>
+          <span>Continue with Apple</span>
+        </button>
+      </div>
+
+      <!-- Divider -->
+      <div class="auth-divider-row">
+        <span>or use email</span>
+      </div>
+
+      <!-- Email & Password Form -->
+      <form id="authForm" class="auth-form-stack" novalidate>
+        <!-- Email Input with User Icon Wrapper -->
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <input
+            type="email"
+            id="authEmail"
+            class="auth-text-input"
+            placeholder="Email address"
+            required
+            autocomplete="email"
+          />
+        </div>
+
+        <!-- Password Input with Lock Icon Wrapper -->
+        <div class="auth-input-wrap">
+          <span class="auth-input-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <input
+            type="password"
+            id="authPassword"
+            class="auth-text-input"
+            placeholder="Password"
+            required
+            autocomplete="current-password"
+            minlength="6"
+          />
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="auth-submit-btn" id="authSubmitBtn">
+          <span>Sign Up / Login</span>
+        </button>
+      </form>
+
+      <!-- Footer Navigation & Toggles -->
+      <div class="auth-modal-footer">
+        <a href="#" class="auth-link" id="authForgotPasswordLink">Forgot Password?</a>
+        <div class="auth-toggle-row">
+          <span class="auth-toggle-text" id="authTogglePrompt">New to SafeRoam?</span>
+          <button type="button" class="auth-link-btn" id="authModeToggleBtn">Sign Up</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/lenis.min.js"></script>
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script src="js/scroll-choreography.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cursor-glow.js"></script>
+  <script src="js/chatbot-widget.js"></script>
+  <!-- SafeRoam Firebase Auth Entrypoint -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
