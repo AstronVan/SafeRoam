@@ -151,10 +151,10 @@ const discoverVideosState = [
   },
   {
     id: "lodhi-art-district",
-    title: "Lodhi Art District Murals",
+    title: "10 Free Places In Delhi You Can't Miss",
     category: "Places",
     safetyScore: "🛡️ 97% Safe",
-    location: "Lodhi Colony, South Delhi",
+    location: "Delhi, India",
     caption: "India's first open-air public art district with over 50 colossal murals painted by global and Indian street artists.",
     scamAlert: "Well-lit 24/7 pedestrian zone. Free self-guided audio walk available via QR codes.",
     videoSrc: "https://assets.mixkit.co/videos/preview/mixkit-urban-street-art-wall-mural-43190-large.mp4",
@@ -204,7 +204,6 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initApp);
 } else {
   initApp();
-}
 }
 
 /* ==========================================================================
@@ -625,7 +624,131 @@ function renderCommentsList(item) {
 /* ==========================================================================
    5. Gallery Video Upload Modal & URL.createObjectURL Logic
    ========================================================================== */
+export function ensureUploadModalDom() {
+  if (document.getElementById("uploadModal")) return;
+
+  const modalWrapper = document.createElement("div");
+  modalWrapper.id = "uploadModal";
+  modalWrapper.className = "upload-modal-overlay";
+  modalWrapper.setAttribute("aria-hidden", "true");
+  modalWrapper.setAttribute("role", "dialog");
+  modalWrapper.setAttribute("aria-modal", "true");
+  modalWrapper.setAttribute("aria-labelledby", "uploadModalTitle");
+
+  modalWrapper.innerHTML = `
+    <div class="upload-modal-card" id="uploadModalCard">
+      <div class="upload-modal-header">
+        <div class="upload-header-left">
+          <div class="upload-header-icon" aria-hidden="true">📹</div>
+          <div>
+            <h2 class="upload-modal-title" id="uploadModalTitle">Upload Video to SafeRoam</h2>
+            <p class="upload-modal-subtitle">Pick short videos from your device gallery to share verified local spots and safety tips</p>
+          </div>
+        </div>
+        <button type="button" class="upload-modal-close-btn" id="btnCloseUploadModal" aria-label="Close Upload Modal">&times;</button>
+      </div>
+
+      <form id="videoUploadForm" class="upload-form-body">
+        <div class="upload-field-group">
+          <label class="upload-field-label">
+            Video Media File <span class="required-star">*</span>
+          </label>
+          
+          <div class="video-dropzone" id="videoDropzone">
+            <input type="file" id="videoFileInput" name="videoFile" accept="video/*" class="sr-only-input" required />
+            <div class="dropzone-prompt" id="dropzonePrompt">
+              <div class="dropzone-icon-circle">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#E8624F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <p class="dropzone-title">Click or Tap to Select Video from Gallery</p>
+              <p class="dropzone-sub">Supports MP4, WebM, MOV vertical clips (Max 100MB)</p>
+              <button type="button" class="btn-choose-video" id="btnChooseVideo">Browse Device Gallery</button>
+            </div>
+
+            <div class="dropzone-preview-container" id="dropzonePreviewContainer" style="display: none;">
+              <video id="videoLocalPreview" class="video-local-preview-player" autoplay loop muted playsinline></video>
+              <div class="preview-overlay-bar">
+                <span class="preview-file-name" id="previewFileName">video_clip.mp4</span>
+                <button type="button" class="btn-change-video" id="btnChangeVideo">Change Video</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="upload-form-row">
+          <div class="upload-field-group flex-1">
+            <label for="videoTitleInput" class="upload-field-label">
+              Video Title <span class="required-star">*</span>
+            </label>
+            <input type="text" id="videoTitleInput" class="upload-text-input" placeholder="e.g. Secret Rooftop Sunset &amp; Kathak at Haveli" required />
+          </div>
+          <div class="upload-field-group flex-1">
+            <label for="videoCategorySelect" class="upload-field-label">
+              Category Tag <span class="required-star">*</span>
+            </label>
+            <select id="videoCategorySelect" class="upload-select-input" required>
+              <option value="Food">🍲 Food &amp; Street Bites</option>
+              <option value="Activities" selected>🏺 Activities &amp; Workshops</option>
+              <option value="Places">🏰 Places &amp; Monuments</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload-form-row">
+          <div class="upload-field-group flex-1">
+            <label for="videoLocationInput" class="upload-field-label">
+              Location / Zone Tag <span class="required-star">*</span>
+            </label>
+            <input type="text" id="videoLocationInput" class="upload-text-input" placeholder="e.g. Chandni Chowk, Old Delhi" required />
+          </div>
+          <div class="upload-field-group flex-1">
+            <label for="videoSafetyScore" class="upload-field-label">
+              Safety Rating <span class="required-star">*</span>
+            </label>
+            <select id="videoSafetyScore" class="upload-select-input" required>
+              <option value="99% Safe">🛡️ 99% Safe (Highly Recommended)</option>
+              <option value="98% Safe" selected>🛡️ 98% Safe (Verified Safe Corridor)</option>
+              <option value="96% Safe">🛡️ 96% Safe (Standard Precautions)</option>
+              <option value="94% Safe">🛡️ 94% Safe (Daylight Recommended)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload-field-group">
+          <label for="videoCaptionInput" class="upload-field-label">
+            Video Caption &amp; Context <span class="required-star">*</span>
+          </label>
+          <textarea id="videoCaptionInput" class="upload-textarea" rows="2" placeholder="Provide authentic tips: pricing, best hours to visit, atmosphere, or directions..." required></textarea>
+        </div>
+
+        <div class="upload-field-group">
+          <label for="videoScamAlertInput" class="upload-field-label">
+            Scam Alert &amp; Local Advisory Details (Optional)
+          </label>
+          <input type="text" id="videoScamAlertInput" class="upload-text-input" placeholder="e.g. Avoid unmetered rickshaws at metro gate 3; fixed fare is ₹40" />
+        </div>
+
+        <div class="upload-modal-actions">
+          <button type="button" class="btn-cancel-upload" id="btnCancelUpload">Cancel</button>
+          <button type="submit" class="btn-coral-pill btn-submit-upload" id="btnSubmitUpload">
+            <span>Publish to Discover</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.body.appendChild(modalWrapper);
+}
+
 function initVideoUploadModal() {
+  ensureUploadModalDom();
+
   const btnOpen = document.getElementById("btnOpenUploadModal");
   const modal = document.getElementById("uploadModal");
   const btnClose = document.getElementById("btnCloseUploadModal");
@@ -638,38 +761,62 @@ function initVideoUploadModal() {
 
   if (!modal) return;
 
-  if (btnOpen) {
+  if (btnOpen && !btnOpen._uploadBound) {
+    btnOpen._uploadBound = true;
     btnOpen.addEventListener("click", (e) => {
       e.preventDefault();
       openUploadModal();
     });
   }
 
-  if (btnClose) {
-    btnClose.addEventListener("click", () => closeUploadModal());
-  }
-
-  if (btnCancel) {
-    btnCancel.addEventListener("click", () => closeUploadModal());
-  }
-
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeUploadModal();
-  });
-
-  if (btnChoose && fileInput) {
-    btnChoose.addEventListener("click", () => fileInput.click());
-  }
-  if (btnChange && fileInput) {
-    btnChange.addEventListener("click", () => fileInput.click());
-  }
-  if (dropzone && fileInput) {
-    dropzone.addEventListener("click", (e) => {
-      if (e.target !== btnChange) fileInput.click();
+  if (btnClose && !btnClose._uploadBound) {
+    btnClose._uploadBound = true;
+    btnClose.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeUploadModal();
     });
   }
 
-  if (dropzone) {
+  if (btnCancel && !btnCancel._uploadBound) {
+    btnCancel._uploadBound = true;
+    btnCancel.addEventListener("click", (e) => {
+      e.preventDefault();
+      closeUploadModal();
+    });
+  }
+
+  if (!modal._uploadBackdropBound) {
+    modal._uploadBackdropBound = true;
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeUploadModal();
+    });
+  }
+
+  if (btnChoose && fileInput && !btnChoose._uploadBound) {
+    btnChoose._uploadBound = true;
+    btnChoose.addEventListener("click", (e) => {
+      e.preventDefault();
+      fileInput.click();
+    });
+  }
+  if (btnChange && fileInput && !btnChange._uploadBound) {
+    btnChange._uploadBound = true;
+    btnChange.addEventListener("click", (e) => {
+      e.preventDefault();
+      fileInput.click();
+    });
+  }
+  if (dropzone && fileInput && !dropzone._uploadClickBound) {
+    dropzone._uploadClickBound = true;
+    dropzone.addEventListener("click", (e) => {
+      if (e.target !== btnChange && e.target !== btnChoose) {
+        fileInput.click();
+      }
+    });
+  }
+
+  if (dropzone && !dropzone._uploadDragBound) {
+    dropzone._uploadDragBound = true;
     ["dragenter", "dragover"].forEach((evt) => {
       dropzone.addEventListener(evt, (e) => {
         e.preventDefault();
@@ -699,7 +846,8 @@ function initVideoUploadModal() {
     });
   }
 
-  if (fileInput) {
+  if (fileInput && !fileInput._uploadChangeBound) {
+    fileInput._uploadChangeBound = true;
     fileInput.addEventListener("change", (e) => {
       if (e.target.files && e.target.files.length > 0) {
         handleVideoFileSelected(e.target.files[0]);
@@ -707,7 +855,8 @@ function initVideoUploadModal() {
     });
   }
 
-  if (form) {
+  if (form && !form._uploadSubmitBound) {
+    form._uploadSubmitBound = true;
     form.addEventListener("submit", handleVideoFormSubmit);
   }
 }
@@ -740,6 +889,8 @@ function handleVideoFileSelected(file) {
 }
 
 function openUploadModal() {
+  ensureUploadModalDom();
+  initVideoUploadModal();
   const modal = document.getElementById("uploadModal");
   if (!modal) return;
   modal.classList.add("active");
@@ -753,6 +904,9 @@ function closeUploadModal() {
   modal.setAttribute("aria-hidden", "true");
   resetUploadForm();
 }
+
+window.openSafeRoamUploadModal = openUploadModal;
+window.closeSafeRoamUploadModal = closeUploadModal;
 
 function resetUploadForm() {
   const form = document.getElementById("videoUploadForm");
@@ -867,7 +1021,6 @@ function handleVideoFormSubmit(e) {
         </div>
         <div class="card-info-content">
           <h2 class="card-title">${escapeHtml(title)}</h2>
-          <p class="card-description">${escapeHtml(caption)}</p>
           <div class="card-visual-pill">
             <span class="pill-icon">✨</span>
             <div class="pill-text-wrap">
@@ -885,6 +1038,35 @@ function handleVideoFormSubmit(e) {
 
       firstCol.prepend(discoverCard);
       initSingleCardInteractions(discoverCard);
+    }
+  }
+
+  // 3. Dynamic injection into User Profile modal Video Grid (if present)
+  const profileGrid = document.getElementById("profileVideoGrid");
+  if (profileGrid) {
+    const profileCard = document.createElement("div");
+    profileCard.className = "profile-video-card";
+    profileCard.innerHTML = `
+      <div class="video-preview-wrap">
+        <video class="profile-video-player" loop muted playsinline>
+          <source src="${videoUrl}" type="${selectedVideoFile ? selectedVideoFile.type : 'video/mp4'}" />
+        </video>
+        <div class="video-play-indicator">▶</div>
+        <span class="video-duration-tag">NEW</span>
+      </div>
+      <h4 class="profile-card-title">${escapeHtml(title)}</h4>
+      <span class="profile-card-loc">📍 ${escapeHtml(location)}</span>
+    `;
+    profileGrid.prepend(profileCard);
+
+    const badge = document.querySelector(".profile-video-badge");
+    if (badge) {
+      const currentCount = profileGrid.querySelectorAll(".profile-video-card").length;
+      badge.textContent = `${currentCount} Published`;
+    }
+    const spotsStat = document.getElementById("profileStatSpots");
+    if (spotsStat) {
+      spotsStat.textContent = parseInt(spotsStat.textContent || "12", 10) + 1;
     }
   }
 

@@ -177,12 +177,131 @@ function ensureAuthModalDom() {
   document.body.appendChild(modalWrapper);
 }
 
+export function ensureProfileModalDom() {
+  if (document.getElementById("profileOverlay")) return;
+
+  const profileWrapper = document.createElement("div");
+  profileWrapper.id = "profileOverlay";
+  profileWrapper.className = "profile-overlay";
+  profileWrapper.setAttribute("aria-hidden", "true");
+  profileWrapper.setAttribute("role", "dialog");
+  profileWrapper.setAttribute("aria-modal", "true");
+  profileWrapper.setAttribute("aria-labelledby", "profileUserName");
+
+  profileWrapper.innerHTML = `
+    <div class="profile-modal-sheet" id="profileModalSheet">
+      <!-- Top Bar -->
+      <div class="profile-sheet-top">
+        <div class="profile-brand-pill">
+          <span class="profile-brand-dot"></span>
+          <span>SafeRoam Verified Profile</span>
+        </div>
+        <button type="button" class="profile-close-btn" id="btnCloseProfileModal" aria-label="Close Profile Modal">&times;</button>
+      </div>
+
+      <!-- Profile Hero Card -->
+      <div class="profile-hero-card">
+        <div class="profile-hero-left">
+          <div class="profile-avatar-large" id="profileAvatarLarge">
+            <span id="profileAvatarLetter">S</span>
+            <div class="profile-verified-badge" title="Verified Sentinel">✓</div>
+          </div>
+          <div class="profile-details-stack">
+            <h2 class="profile-user-name" id="profileUserName">SafeRoam Explorer</h2>
+            <div class="profile-handle-row">
+              <span class="profile-user-handle" id="profileUserHandle">@explorer.delhi</span>
+              <span class="profile-dot-sep">•</span>
+              <span class="profile-badge-chip">Verified Sentinel</span>
+            </div>
+            <p class="profile-bio" id="profileBio">
+              Curating hyper-local safety radar reports, verified street food trails, and GPS risk navigation across Delhi NCT.
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-hero-right">
+          <div class="profile-stats-grid">
+            <div class="profile-stat-box">
+              <span class="stat-number" id="profileStatSpots">12</span>
+              <span class="stat-label">Spots</span>
+            </div>
+            <div class="profile-stat-box">
+              <span class="stat-number" id="profileStatReputation">99%</span>
+              <span class="stat-label">Trust</span>
+            </div>
+            <div class="profile-stat-box">
+              <span class="stat-number" id="profileStatAlerts">24</span>
+              <span class="stat-label">Alerts</span>
+            </div>
+          </div>
+          <button type="button" class="btn-coral-pill btn-upload-trigger" id="btnOpenUploadModal" aria-label="Upload Video">
+            <span class="btn-icon">📹</span>
+            <span>Upload Video</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- User Videos Section inside Profile -->
+      <div class="profile-section">
+        <div class="profile-section-header">
+          <div>
+            <h3 class="profile-section-title">Verified Community Videos</h3>
+            <p class="profile-section-sub">Geo-tagged recordings &amp; safety walk reviews</p>
+          </div>
+          <span class="profile-video-badge">3 Published</span>
+        </div>
+
+        <div class="profile-video-grid" id="profileVideoGrid">
+          <div class="profile-video-card">
+            <div class="video-preview-wrap">
+              <video class="profile-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=500&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-chef-cooking-vegetables-in-a-pan-43093-large.mp4" type="video/mp4" />
+              </video>
+              <div class="video-play-indicator">▶</div>
+              <span class="video-duration-tag">0:18</span>
+            </div>
+            <h4 class="profile-card-title">Heritage Paranthe Wali Gali</h4>
+            <span class="profile-card-loc">📍 Chandni Chowk</span>
+          </div>
+
+          <div class="profile-video-card">
+            <div class="video-preview-wrap">
+              <video class="profile-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=500&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-woman-doing-yoga-in-a-garden-42686-large.mp4" type="video/mp4" />
+              </video>
+              <div class="video-play-indicator">▶</div>
+              <span class="video-duration-tag">0:12</span>
+            </div>
+            <h4 class="profile-card-title">Morning Lodhi Garden Yoga</h4>
+            <span class="profile-card-loc">📍 Lodhi Estate</span>
+          </div>
+
+          <div class="profile-video-card">
+            <div class="video-preview-wrap">
+              <video class="profile-video-player" loop muted playsinline poster="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=500&q=80">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-tea-into-a-glass-42867-large.mp4" type="video/mp4" />
+              </video>
+              <div class="video-play-indicator">▶</div>
+              <span class="video-duration-tag">0:28</span>
+            </div>
+            <h4 class="profile-card-title">Khari Baoli Spice Trail</h4>
+            <span class="profile-card-loc">📍 Old Delhi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(profileWrapper);
+}
+
 /* ==========================================================================
    3. Modal Controllers & Global Event Listeners
    ========================================================================== */
 export function initAuthModal() {
   ensureAuthStylesheet();
   ensureAuthModalDom();
+  ensureProfileModalDom();
 
   const authModal = document.getElementById("auth-modal");
   const btnCloseModal = document.getElementById("authModalCloseBtn");
@@ -201,6 +320,7 @@ export function initAuthModal() {
 
   // Expose global window helpers
   window.openSafeRoamAuthModal = (mode = "login") => {
+    ensureAuthStylesheet();
     ensureAuthModalDom();
     setAuthMode(mode === "signup");
     clearAuthAlert();
@@ -226,46 +346,129 @@ export function initAuthModal() {
     }
   };
 
-  // Bind to all navbar auth buttons across the current page
-  const navAuthBtns = document.querySelectorAll("#btn-login-signup, .btn-auth-pill, [data-auth-trigger]");
-  navAuthBtns.forEach((btn) => {
-    // Avoid double attaching
-    if (!btn._authAttached) {
-      btn._authAttached = true;
-      btn.addEventListener("click", (e) => {
+  window.openSafeRoamProfileModal = () => {
+    ensureAuthStylesheet();
+    ensureProfileModalDom();
+    const overlay = document.getElementById("profileOverlay");
+    if (!overlay) return;
+
+    const userNameEl = document.getElementById("profileUserName");
+    const userHandleEl = document.getElementById("profileUserHandle");
+    const avatarLetterEl = document.getElementById("profileAvatarLetter");
+    const bioEl = document.getElementById("profileBio");
+
+    if (window.currentUser) {
+      const name = window.currentUser.displayName || (window.currentUser.email ? window.currentUser.email.split("@")[0] : "Explorer");
+      if (userNameEl) userNameEl.textContent = name;
+      if (userHandleEl) userHandleEl.textContent = `@${name.toLowerCase().replace(/\s+/g, '')}`;
+      if (avatarLetterEl) avatarLetterEl.textContent = name.charAt(0).toUpperCase();
+      if (bioEl) bioEl.textContent = `Verified SafeRoam member (${window.currentUser.email || 'active session'}). Safe travels across Delhi NCT.`;
+    } else {
+      if (userNameEl) userNameEl.textContent = "SafeRoam Explorer (Demo)";
+      if (userHandleEl) userHandleEl.textContent = "@explorer.delhi";
+      if (avatarLetterEl) avatarLetterEl.textContent = "S";
+      if (bioEl) bioEl.textContent = "Curating hyper-local safety radar reports, verified street food trails, and GPS risk navigation across Delhi NCT.";
+    }
+
+    overlay.classList.add("active");
+    overlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  window.closeSafeRoamProfileModal = () => {
+    const overlay = document.getElementById("profileOverlay");
+    if (overlay) {
+      overlay.classList.remove("active");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      overlay.querySelectorAll("video").forEach((v) => {
+        try { v.pause(); } catch (_) {}
+      });
+    }
+  };
+
+  // Global Delegated Click Listener for Maximum Reliability across all pages
+  if (!document._safeRoamModalDelegated) {
+    document._safeRoamModalDelegated = true;
+    document.addEventListener("click", (e) => {
+      // 1. Auth triggers
+      const authTrigger = e.target.closest("#btn-login-signup, .btn-auth-pill, [data-auth-trigger]");
+      if (authTrigger) {
         e.preventDefault();
         if (window.currentUser) {
           handleUserLogout();
         } else {
           window.openSafeRoamAuthModal("login");
         }
-      });
-    }
-  });
+        return;
+      }
 
-  // Close Button Click
-  if (btnCloseModal) {
-    btnCloseModal.addEventListener("click", (e) => {
-      e.preventDefault();
-      window.closeSafeRoamAuthModal();
-    });
-  }
+      // 2. Profile triggers
+      const profileTrigger = e.target.closest(".avatar-badge, #userAvatarBtn, [data-profile-trigger]");
+      if (profileTrigger) {
+        e.preventDefault();
+        window.openSafeRoamProfileModal();
+        return;
+      }
 
-  // Backdrop Click
-  if (authModal) {
-    authModal.addEventListener("click", (e) => {
-      if (e.target === authModal) {
+      // 3. Upload Video triggers (inside Profile modal or anywhere)
+      const uploadTrigger = e.target.closest("#btnOpenUploadModal, .btn-upload-trigger, [data-upload-trigger]");
+      if (uploadTrigger) {
+        e.preventDefault();
+        if (window.openSafeRoamUploadModal) {
+          window.openSafeRoamUploadModal();
+        }
+        return;
+      }
+
+      // 4. Profile modal close button
+      const closeProfileBtn = e.target.closest("#btnCloseProfileModal, [data-close-profile]");
+      if (closeProfileBtn) {
+        e.preventDefault();
+        window.closeSafeRoamProfileModal();
+        return;
+      }
+
+      // 5. Auth modal close button
+      const closeAuthBtn = e.target.closest("#authModalCloseBtn, [data-close-auth]");
+      if (closeAuthBtn) {
+        e.preventDefault();
         window.closeSafeRoamAuthModal();
+        return;
+      }
+
+      // 6. Profile overlay backdrop click
+      const profileOverlay = document.getElementById("profileOverlay");
+      if (profileOverlay && e.target === profileOverlay) {
+        window.closeSafeRoamProfileModal();
+        return;
+      }
+
+      // 7. Auth modal backdrop click
+      const authOverlay = document.getElementById("auth-modal");
+      if (authOverlay && e.target === authOverlay) {
+        window.closeSafeRoamAuthModal();
+        return;
       }
     });
   }
 
-  // Escape Key Support
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && authModal && authModal.classList.contains("active")) {
-      window.closeSafeRoamAuthModal();
-    }
-  });
+  // Global Escape Key Listener
+  if (!document._safeRoamModalEscapeAttached) {
+    document._safeRoamModalEscapeAttached = true;
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const authModal = document.getElementById("auth-modal");
+        const profileOverlay = document.getElementById("profileOverlay");
+        if (authModal && authModal.classList.contains("active")) {
+          window.closeSafeRoamAuthModal();
+        }
+        if (profileOverlay && profileOverlay.classList.contains("active")) {
+          window.closeSafeRoamProfileModal();
+        }
+      }
+    });
+  }
 
   // Mode Toggle (Login vs Sign Up)
   if (authModeToggleBtn) {
@@ -537,8 +740,13 @@ export function updateSiteWideNavbarAuthState(user) {
   const navBtns = document.querySelectorAll("#btn-login-signup, .btn-auth-pill");
   const avatarBadges = document.querySelectorAll(".avatar-badge, #userAvatarBtn");
 
+  const userNameEl = document.getElementById("profileUserName");
+  const userHandleEl = document.getElementById("profileUserHandle");
+  const avatarLetterEl = document.getElementById("profileAvatarLetter");
+  const bioEl = document.getElementById("profileBio");
+
   if (user) {
-    const name = user.displayName || user.email.split("@")[0] || "User";
+    const name = user.displayName || (user.email ? user.email.split("@")[0] : "User");
     navBtns.forEach((btn) => {
       btn.textContent = `HI, ${name.toUpperCase()} (LOGOUT)`;
       btn.title = "Click to Log Out";
@@ -550,6 +758,11 @@ export function updateSiteWideNavbarAuthState(user) {
       badge.textContent = name.charAt(0).toUpperCase();
       badge.title = `${name} (${user.email || 'Verified SafeRoam Member'})`;
     });
+
+    if (userNameEl) userNameEl.textContent = name;
+    if (userHandleEl) userHandleEl.textContent = `@${name.toLowerCase().replace(/\s+/g, '')}`;
+    if (avatarLetterEl) avatarLetterEl.textContent = name.charAt(0).toUpperCase();
+    if (bioEl) bioEl.textContent = `Verified SafeRoam member (${user.email || 'active session'}). Safe travels across Delhi NCT.`;
   } else {
     navBtns.forEach((btn) => {
       btn.textContent = "LOGIN / SIGN UP";
@@ -562,6 +775,11 @@ export function updateSiteWideNavbarAuthState(user) {
       badge.textContent = "S";
       badge.title = "Demo User Profile";
     });
+
+    if (userNameEl) userNameEl.textContent = "SafeRoam Explorer (Demo)";
+    if (userHandleEl) userHandleEl.textContent = "@explorer.delhi";
+    if (avatarLetterEl) avatarLetterEl.textContent = "S";
+    if (bioEl) bioEl.textContent = "Curating hyper-local safety radar reports, verified street food trails, and GPS risk navigation across Delhi NCT.";
   }
 }
 
