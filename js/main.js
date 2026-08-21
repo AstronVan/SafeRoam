@@ -368,17 +368,16 @@ function initExplorePage() {
 }
 
 /**
- * Homepage: Horizontally Scrollable Explore Preview Carousel & Filter Pills
+ * Homepage: Horizontally Scrollable Explore Preview Carousel
  */
 function initExplorePreview() {
   const track = document.getElementById("home-explore-track");
   const prevBtn = document.getElementById("explore-scroll-prev");
   const nextBtn = document.getElementById("explore-scroll-next");
-  const pills = document.querySelectorAll(".explore-pills-bar .explore-pill");
 
   if (!track || !window.SafeRoamData || !window.SafeRoamData.exploreCities) return;
 
-  // Render City Cards from shared SafeRoamData dataset
+  // Render City Cards from shared SafeRoamData dataset (all cities unfiltered)
   track.innerHTML = window.SafeRoamData.exploreCities
     .map((city) => {
       const isLive = city.active;
@@ -419,18 +418,6 @@ function initExplorePreview() {
       track.scrollBy({ left: 320, behavior: "smooth" });
     });
   }
-
-  // Category filter pills toggle (Places, Food, Activities, Events)
-  pills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      pills.forEach((p) => {
-        p.classList.remove("active");
-        p.setAttribute("aria-selected", "false");
-      });
-      pill.classList.add("active");
-      pill.setAttribute("aria-selected", "true");
-    });
-  });
 
   // Mouse drag-to-scroll support for desktop
   let isDown = false;
