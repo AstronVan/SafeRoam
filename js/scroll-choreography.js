@@ -90,14 +90,17 @@
     const kickerBadge = document.getElementById("hero-eyebrow");
     const line1Words = document.querySelectorAll(".jitter-line-1 .jitter-word");
     const line2Words = document.querySelectorAll(".jitter-line-2 .jitter-word");
-    const heroSubtext = document.querySelector(".hero-subtext");
-    const heroActions = document.querySelector(".hero-actions-group");
+    const heroSubtext = document.querySelector(".hero-subtext, .hero-subheading");
+    const heroActions = document.querySelector(".hero-cta-group, .hero-actions-group");
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    const animTargets = [line1Words, line2Words, kickerBadge, heroActions].filter(Boolean);
+    if (heroSubtext) animTargets.push(heroSubtext);
+
     if (prefersReducedMotion) {
       // Immediate full visibility for reduced motion preference
-      gsap.set([line1Words, line2Words, kickerBadge, heroSubtext, heroActions], {
+      gsap.set(animTargets, {
         opacity: 1,
         y: "0%",
         scale: 1,
@@ -116,21 +119,27 @@
       opacity: 1
     });
 
-    gsap.set(kickerBadge, {
-      opacity: 0,
-      y: -10
-    });
+    if (kickerBadge) {
+      gsap.set(kickerBadge, {
+        opacity: 0,
+        y: -10
+      });
+    }
 
-    gsap.set(heroSubtext, {
-      opacity: 0,
-      y: 20
-    });
+    if (heroSubtext) {
+      gsap.set(heroSubtext, {
+        opacity: 0,
+        y: 20
+      });
+    }
 
-    gsap.set(heroActions, {
-      opacity: 0,
-      y: 24,
-      scale: 0.97
-    });
+    if (heroActions) {
+      gsap.set(heroActions, {
+        opacity: 0,
+        y: 24,
+        scale: 0.97
+      });
+    }
 
     // Create high-impact kinetic entrance timeline on page load
     heroEntranceTimeline = gsap.timeline({
@@ -138,41 +147,45 @@
       defaults: { ease: "power3.out" }
     });
 
-    heroEntranceTimeline
-      // 1. Kicker beacon badge
-      .to(kickerBadge, {
+    if (kickerBadge) {
+      heroEntranceTimeline.to(kickerBadge, {
         opacity: 1,
         y: 0,
         duration: 0.5
-      })
-      // 2. Line 1 ("Travel Smart."): Snappy kinetic masked reveal
-      .to(
-        line1Words,
-        {
-          y: "0%",
-          scale: 1.0,
-          rotateX: 0,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: "back.out(1.4)"
-        },
-        "-=0.25"
-      )
-      // 3. Line 2 ("Stay Safe."): Follows with staggered slide-up & subtle overshoot
-      .to(
-        line2Words,
-        {
-          y: "0%",
-          scale: 1.0,
-          rotateX: 0,
-          duration: 0.8,
-          stagger: 0.08,
-          ease: "back.out(1.3)"
-        },
-        "-=0.55"
-      )
-      // 4. Subtitle ("A little more local. A lot less obvious.")
-      .to(
+      });
+    }
+
+    // 2. Line 1 ("Travel Smart."): Snappy kinetic masked reveal
+    heroEntranceTimeline.to(
+      line1Words,
+      {
+        y: "0%",
+        scale: 1.0,
+        rotateX: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: "back.out(1.4)"
+      },
+      "-=0.25"
+    );
+
+    // 3. Line 2 ("Stay Safe."): Follows with staggered slide-up & subtle overshoot
+    heroEntranceTimeline.to(
+      line2Words,
+      {
+        y: "0%",
+        scale: 1.0,
+        rotateX: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: "back.out(1.3)"
+      },
+      "-=0.55"
+    );
+
+    // 4. Subtitle (if present)
+    if (heroSubtext) {
+      heroEntranceTimeline.to(
         heroSubtext,
         {
           opacity: 1,
@@ -180,9 +193,12 @@
           duration: 0.6
         },
         "-=0.45"
-      )
-      // 5. CTA action buttons
-      .to(
+      );
+    }
+
+    // 5. CTA action buttons
+    if (heroActions) {
+      heroEntranceTimeline.to(
         heroActions,
         {
           opacity: 1,
@@ -193,6 +209,7 @@
         },
         "-=0.45"
       );
+    }
 
     // 7. Smooth Scroll Parallax (During Natural Page Scroll)
     if (typeof ScrollTrigger !== "undefined") {

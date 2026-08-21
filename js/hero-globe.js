@@ -181,15 +181,15 @@
     }
 
     init() {
-      const width = this.container.clientWidth || 440;
-      const height = this.container.clientHeight || 440;
+      const width = this.container.clientWidth || 480;
+      const height = this.container.clientHeight || 480;
 
       // 1. Scene
       this.scene = new THREE.Scene();
 
-      // 2. Camera
+      // 2. Camera: Natural perspective ensuring full sphere, pins, and outer airplane orbit fit comfortably
       this.camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 1000);
-      this.camera.position.set(0, 0, 3.2);
+      this.camera.position.set(0, 0, 3.1);
 
       // 3. Renderer with capped pixel ratio (smooth 60fps)
       this.renderer = new THREE.WebGLRenderer({
@@ -952,8 +952,8 @@
 
     onWindowResize() {
       if (!this.container || !this.renderer || !this.camera) return;
-      const width = this.container.clientWidth || 440;
-      const height = this.container.clientHeight || 440;
+      const width = this.container.clientWidth || 480;
+      const height = this.container.clientHeight || 480;
       this.camera.aspect = width / height;
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(width, height);
