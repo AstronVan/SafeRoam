@@ -1952,52 +1952,6 @@ img {
   margin-bottom: 26px;
 }
 
-/* Metadata Chips Row (Warm Palette) */
-.delhi-meta-tags-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 24px;
-}
-
-.meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 16px;
-  border-radius: var(--radius-full);
-  font-size: 12.5px;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  letter-spacing: 0.2px;
-  box-shadow: var(--shadow-warm-sm);
-  transition: all var(--transition-fast);
-}
-
-.meta-chip.chip-live {
-  background: rgba(231, 111, 81, 0.12);
-  color: var(--accent-terracotta);
-  border: 1px solid rgba(231, 111, 81, 0.35);
-}
-
-.meta-chip.chip-teal {
-  background: rgba(42, 157, 143, 0.12);
-  color: var(--accent-azure-teal);
-  border: 1px solid rgba(42, 157, 143, 0.35);
-}
-
-.meta-chip.chip-amber {
-  background: rgba(233, 196, 106, 0.18);
-  color: #B38600;
-  border: 1px solid rgba(233, 196, 106, 0.45);
-}
-
-.meta-chip.chip-terracotta {
-  background: rgba(231, 111, 81, 0.14);
-  color: var(--accent-terracotta);
-  border: 1px solid rgba(231, 111, 81, 0.35);
-}
 
 .pulse-dot-terracotta {
   width: 8px;
@@ -4255,7 +4209,6 @@ body.about-page-body .btn-auth-pill {
 .delhi-body-root .pricing-anomaly-card:hover,
 .delhi-body-root .safety-score-card-wrapper:hover,
 .delhi-body-root .cat-filter-chip:hover,
-.delhi-body-root .meta-chip:hover,
 .delhi-body-root .popup-btn-filter:hover,
 .delhi-body-root .landmark-learn-more-link:hover,
 .delhi-body-root .landmark-learn-more-link:hover .link-arrow,
