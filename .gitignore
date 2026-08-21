@@ -9,6 +9,8 @@
 *.env
 saferoom/.env
 saferoom/.env.*
+config.js
+**/config.js
 js/env.js
 !js/env.example.js
 
@@ -34,7 +36,7 @@ yarn-error.log*
 .next/
 out/
 
-# 4. Local Development Logs & Scratch Files
+# 4. Local Development Logs, Scratch Files & Backups
 *.log
 view_step_*.txt
 step_*.txt
@@ -45,7 +47,13 @@ step_*.txt
 index.html.full_restored
 index.html.original
 
-# 5. OS & IDE System Files
+# 5. Unused Mockup & Screenshot References
+heatmap-preview.png
+pricing-preview.png
+safetyscore-preview.png
+trusted-vendors.jpg
+
+# 6. OS & IDE System Files
 .DS_Store
 .DS_Store?
 ._*
@@ -58,3 +66,4 @@ Thumbs.db
 .idea/
 *.sublime-project
 *.sublime-workspace
+
