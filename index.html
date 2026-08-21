@@ -391,6 +391,63 @@
     </section>
 
     <!-- =========================================================================
+         3.5. EXPLORE CITIES PREVIEW SECTION (Horizontally Scrollable)
+         ========================================================================= -->
+    <section class="section-explore-preview" id="home-explore-section">
+      <div class="container">
+        <!-- Section Header Row -->
+        <div class="explore-preview-header-row">
+          <div class="explore-preview-title-col">
+            <span class="section-kicker">CURATED DESTINATIONS</span>
+            <h2 class="explore-preview-heading">Explore</h2>
+            <p class="explore-preview-subtitle">
+              Pick a feeling. We'll point you to its coordinates.
+            </p>
+          </div>
+
+          <div class="explore-preview-actions-col">
+            <!-- Scroll Navigation Controls -->
+            <div class="explore-scroll-controls" aria-label="City carousel navigation">
+              <button type="button" class="explore-nav-btn btn-prev" id="explore-scroll-prev" aria-label="Scroll left">
+                <span>←</span>
+              </button>
+              <button type="button" class="explore-nav-btn btn-next" id="explore-scroll-next" aria-label="Scroll right">
+                <span>→</span>
+              </button>
+            </div>
+            <a href="explore.html" class="explore-see-all-btn" id="explore-see-all-link">
+              <span>See all destinations</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Filter Pills Bar (Places, Food, Activities, Events) -->
+        <div class="explore-pills-bar" role="tablist" aria-label="Explore categories">
+          <button type="button" class="explore-pill active" data-category="places" role="tab" aria-selected="true">
+            <span>Places</span>
+          </button>
+          <button type="button" class="explore-pill" data-category="food" role="tab" aria-selected="false">
+            <span>Food</span>
+          </button>
+          <button type="button" class="explore-pill" data-category="activities" role="tab" aria-selected="false">
+            <span>Activities</span>
+          </button>
+          <button type="button" class="explore-pill" data-category="events" role="tab" aria-selected="false">
+            <span>Events</span>
+          </button>
+        </div>
+
+        <!-- Horizontally Scrollable City Track -->
+        <div class="explore-carousel-wrapper">
+          <div class="explore-city-track" id="home-explore-track">
+            <!-- Populated dynamically via SafeRoamData.exploreCities from js/data.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
          4. PLATFORM ARCHITECTURE & METHODOLOGY
          ========================================================================= -->
     <section class="section-architecture">

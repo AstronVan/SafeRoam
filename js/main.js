@@ -75,6 +75,7 @@ function initHomePage() {
   initCard3DTilt();
   initBentoScoreAnimation();
   initMiniPricingWidget();
+  initExplorePreview();
 }
 
 /**
@@ -364,6 +365,96 @@ function initExplorePage() {
       });
     });
   }
+}
+
+/**
+ * Homepage: Horizontally Scrollable Explore Preview Carousel & Filter Pills
+ */
+function initExplorePreview() {
+  const track = document.getElementById("home-explore-track");
+  const prevBtn = document.getElementById("explore-scroll-prev");
+  const nextBtn = document.getElementById("explore-scroll-next");
+  const pills = document.querySelectorAll(".explore-pills-bar .explore-pill");
+
+  if (!track || !window.SafeRoamData || !window.SafeRoamData.exploreCities) return;
+
+  // Render City Cards from shared SafeRoamData dataset
+  track.innerHTML = window.SafeRoamData.exploreCities
+    .map((city) => {
+      const isLive = city.active;
+      return `
+        <a href="${city.href}" class="city-card ${isLive ? "active-city" : "disabled-city"}" data-city-id="${city.id}">
+          <img src="${city.image}" alt="${city.name}" class="city-card-bg" loading="lazy" />
+          <div class="city-card-overlay">
+            <div class="city-card-top">
+              <span class="city-name-serif">${city.name}</span>
+              <span class="arrow-circle-badge">↗</span>
+            </div>
+            <div class="city-card-bottom">
+              <span class="city-status-badge ${isLive ? "badge-live" : "badge-soon"}">${city.badge}</span>
+            </div>
+          </div>
+        </a>
+      `;
+    })
+    .join("");
+
+  // Disabled city card click feedback
+  const disabledCards = track.querySelectorAll(".disabled-city");
+  disabledCards.forEach((card) => {
+    card.addEventListener("click", (e) => {
+      e.preventDefault();
+      showToast("📍 Baseline data gathering in progress for this city. Explore Delhi for live data.");
+    });
+  });
+
+  // Carousel navigation buttons (Smooth scroll by 320px)
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      track.scrollBy({ left: -320, behavior: "smooth" });
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      track.scrollBy({ left: 320, behavior: "smooth" });
+    });
+  }
+
+  // Category filter pills toggle (Places, Food, Activities, Events)
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      pills.forEach((p) => {
+        p.classList.remove("active");
+        p.setAttribute("aria-selected", "false");
+      });
+      pill.classList.add("active");
+      pill.setAttribute("aria-selected", "true");
+    });
+  });
+
+  // Mouse drag-to-scroll support for desktop
+  let isDown = false;
+  let startX = 0;
+  let scrollLeft = 0;
+
+  track.addEventListener("mousedown", (e) => {
+    isDown = true;
+    startX = e.pageX - track.offsetLeft;
+    scrollLeft = track.scrollLeft;
+  });
+  track.addEventListener("mouseleave", () => {
+    isDown = false;
+  });
+  track.addEventListener("mouseup", () => {
+    isDown = false;
+  });
+  track.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    track.scrollLeft = scrollLeft - walk;
+  });
 }
 
 /* ==========================================================================

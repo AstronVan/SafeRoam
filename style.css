@@ -1541,10 +1541,193 @@ img {
 /* ==========================================================================
    Page 2: Explore Section / Page (Warm Palette)
    ========================================================================== */
-.explore-section-home {
-  padding: 90px 0 100px;
+/* Homepage: Explore Carousel Preview Section (Horizontally Scrollable) */
+.section-explore-preview {
+  padding: 85px 0 95px;
   background-color: var(--bg-warm-cream);
   border-top: 1px solid var(--border-warm-subtle);
+  border-bottom: 1px solid var(--border-warm-subtle);
+  position: relative;
+  overflow: hidden;
+}
+
+.explore-preview-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.explore-preview-title-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.explore-preview-heading {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text-ink-charcoal);
+  letter-spacing: -1.2px;
+  margin: 6px 0 6px;
+}
+
+.explore-preview-subtitle {
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  color: var(--text-slate-earth);
+  margin: 0;
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+.explore-preview-actions-col {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.explore-scroll-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.explore-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border-warm-subtle);
+  color: var(--text-ink-charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all var(--transition-fast);
+}
+
+.explore-nav-btn:hover {
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.explore-see-all-btn {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  background: rgba(231, 111, 81, 0.1);
+  border: 1px solid rgba(231, 111, 81, 0.3);
+  padding: 9px 18px;
+  border-radius: var(--radius-full);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.explore-see-all-btn:hover {
+  background: var(--accent-terracotta);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(231, 111, 81, 0.25);
+}
+
+.explore-pills-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.explore-pills-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-pill {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 7px 18px;
+  border-radius: var(--radius-full);
+  background: #ffffff;
+  border: 1px solid var(--border-warm-subtle);
+  color: var(--text-slate-earth);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  white-space: nowrap;
+}
+
+.explore-pill:hover {
+  border-color: var(--accent-terracotta);
+  color: var(--accent-terracotta);
+}
+
+.explore-pill.active {
+  background: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(231, 111, 81, 0.28);
+}
+
+.explore-carousel-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.explore-city-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 8px 4px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.explore-city-track::-webkit-scrollbar {
+  display: none;
+}
+
+.explore-city-track .city-card {
+  flex: 0 0 300px;
+  width: 300px;
+  height: 380px;
+  scroll-snap-align: start;
+}
+
+@media (max-width: 768px) {
+  .explore-preview-heading {
+    font-size: 40px;
+  }
+  .explore-city-track .city-card {
+    flex: 0 0 250px;
+    width: 250px;
+    height: 330px;
+  }
+  .explore-preview-actions-col {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 .explore-body {
