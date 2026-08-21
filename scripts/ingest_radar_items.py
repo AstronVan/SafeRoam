@@ -44,8 +44,8 @@ HTTP_HEADERS = {
 
 def load_env_credentials():
     """Load Supabase credentials from js/env.js, .env, or system environment."""
-    supabase_url = os.environ.get("SUPABASE_URL", "")
-    supabase_key = os.environ.get("SUPABASE_ANON_KEY") or os.environ.get("SUPABASE_KEY", "")
+    supabase_url = os.environ.get("SUPABASE_URL", "").strip()
+    supabase_key = (os.environ.get("SUPABASE_ANON_KEY") or os.environ.get("SUPABASE_KEY", "")).strip()
 
     # 1. Try reading from js/env.js
     env_js_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "js", "env.js")
@@ -82,9 +82,15 @@ def load_env_credentials():
         except Exception:
             pass
 
-    # Clean Supabase URL (strip /rest/v1 if appended)
+    # Clean Supabase URL (strip /rest/v1 if appended, ensure scheme, strip whitespace)
     if supabase_url:
+        supabase_url = supabase_url.strip()
         supabase_url = re.sub(r"/rest/v1/?$", "", supabase_url).rstrip("/")
+        if supabase_url and not supabase_url.startswith("http://") and not supabase_url.startswith("https://"):
+            supabase_url = f"https://{supabase_url}"
+
+    if supabase_key:
+        supabase_key = supabase_key.strip()
 
     return supabase_url, supabase_key
 
@@ -357,6 +363,7 @@ def main():
     args = parser.parse_args()
 
     supabase_url, supabase_key = load_env_credentials()
+    print(f"DEBUG: URL length={len(supabase_url)}, repr={repr(supabase_url)}", file=sys.stderr)
     print(f"SafeRoam Radar Ingestion Pipeline")
     print(f"Supabase Endpoint: {supabase_url if supabase_url else 'Not found'}")
     print(f"Batch Limit: {args.limit} items | Dry-Run: {args.dry_run}")
